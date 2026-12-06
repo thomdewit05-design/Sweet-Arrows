@@ -85,7 +85,9 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     private func save(_ name: String) {
         let data = XCUIScreen.main.screenshot().pngRepresentation
-        try? data.write(to: folder.appendingPathComponent("\(name).png"))
+        // iPad shots get their own names, so one run can make both sets.
+        let file = UIDevice.current.userInterfaceIdiom == .pad ? "ipad-\(name)" : name
+        try? data.write(to: folder.appendingPathComponent("\(file).png"))
         let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
         attachment.name = name
         attachment.lifetime = .keepAlways

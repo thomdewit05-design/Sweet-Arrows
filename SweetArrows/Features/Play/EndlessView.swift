@@ -83,6 +83,7 @@ struct EndlessView: View {
                     }
                 }
                 .padding(.horizontal)
+                .readableWidth(640)
                 if offerRevive {
                     ReviveCard(score: session.score, onRevive: revive, onDecline: finishRun)
                         .transition(.scale(scale: 0.85).combined(with: .opacity))

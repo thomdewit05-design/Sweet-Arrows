@@ -141,7 +141,8 @@ final class SlideScene: SKScene {
         cell = min(
             availableWidth / (CGFloat(run.width) + 0.5),
             availableHeight / (CGFloat(run.height) + 0.5),
-            64
+            // 64 on a phone; bigger cells on an iPad so the board fills the screen.
+            max(64, min(size.width, size.height) / 10)
         )
         let boardSize = CGSize(width: cell * CGFloat(run.width), height: cell * CGFloat(run.height))
         boardOrigin = CGPoint(

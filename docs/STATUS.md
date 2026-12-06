@@ -177,6 +177,10 @@ Versie 1.0.1 (in de maak), stap 1 van het verbeterplan:
   Op het hoofdscherm en in de winkel neemt de strook pas ruimte in als er een advertentie is; in het spel
   blijft de ruimte gereserveerd, zodat het bord niet verspringt.
 - Gouden munten in winkel en cadeau, en het supportadres in Instellingen → Contact (stonden al in `main`).
+- **iPad** (verzoek eigenaar): `TARGETED_DEVICE_FAMILY` 1,2, staand en volledig scherm (`UIRequiresFullScreen`).
+  Op een iPad worden de vakjes groter (maximaal een tiende van de schermbreedte in plaats van 64 pt), en
+  blijven menu's, winkel en spelknoppen in een kolom van maximaal 600–640 pt (`readableWidth()`).
+  De screenshot-workflow maakt nu ook iPad-shots (13 inch); `frame_screenshots.py` zet ze in `docs/appstore/<taal>-ipad/` (2064 × 2752).
 
 Let op: een merge via de GitHub-API start geen push-workflows op `main` (CI, Website). Na een merge die
 `docs/site` raakt de workflow "Website" met de hand starten (`workflow_dispatch`).
