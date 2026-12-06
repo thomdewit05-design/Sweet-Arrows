@@ -39,6 +39,12 @@ final class SlideSession {
 
     func hint() -> Int? { run.hint() }
 
+    /// The demo player's next tap (preview video), worked out off the main thread.
+    func autoplayMove() async -> Int? {
+        let game = run
+        return await Task.detached(priority: .userInitiated) { game.autoplayMove() }.value
+    }
+
     @discardableResult
     func smash(_ id: Int) -> Bool { run.smash(id) }
 

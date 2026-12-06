@@ -4,7 +4,8 @@ import SweetArrowsCore
 /// Demo mode for App Store screenshots, only with the UI-test launch arguments:
 /// `-uiTesting -demo` fills the account like a player a few weeks in and the game opens on the
 /// showcase board; `-demoResult` opens straight on a finished record run; `-demoGift` leaves
-/// today's daily gift waiting (so it pops up on the home screen).
+/// today's daily gift waiting (so it pops up on the home screen); `-demoAutoplay` lets the game play
+/// itself for the App Store preview video and logs every tap to Documents/autoplay.log.
 enum Demo {
     static var isOn: Bool {
         let arguments = ProcessInfo.processInfo.arguments
@@ -13,6 +14,7 @@ enum Demo {
 
     static var showsResult: Bool { isOn && ProcessInfo.processInfo.arguments.contains("-demoResult") }
     static var giftWaiting: Bool { isOn && ProcessInfo.processInfo.arguments.contains("-demoGift") }
+    static var autoplays: Bool { isOn && ProcessInfo.processInfo.arguments.contains("-demoAutoplay") }
 
     /// The record run shown on the result card: a new best and level 15.
     static let resultRun = RunSummary(

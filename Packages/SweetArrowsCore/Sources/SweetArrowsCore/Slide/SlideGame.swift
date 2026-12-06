@@ -393,6 +393,32 @@ public struct SlideGame: Sendable {
         }?.id
     }
 
+    /// The move a demo player makes (for the App Store preview video): a pop when there is one;
+    /// otherwise the first move (slides before arrow turns) that sets up a pop within two taps;
+    /// otherwise it varies which candy it moves, so a jammed board loosens up. Nil when nothing can move.
+    public func autoplayMove() -> Int? {
+        if let pop = hint() { return pop }
+        let options = autoplayOptions()
+        guard !options.isEmpty else { return nil }
+        for option in options where option.after.hint() != nil { return option.id }
+        for option in options {
+            for second in option.after.autoplayOptions() where second.after.hint() != nil { return option.id }
+        }
+        let slides = options.filter { $0.slid }
+        let pool = slides.isEmpty ? options : slides
+        return pool[(Int(elapsed) + pieces.count) % pool.count].id
+    }
+
+    /// Every candy that can be tapped, with the board after the tap; slides first, then arrow turns.
+    private func autoplayOptions() -> [(id: Int, after: SlideGame, slid: Bool)] {
+        let all = sortedPieces.filter(\.canMove).map { piece -> (id: Int, after: SlideGame, slid: Bool) in
+            var trial = self
+            if case .slid = trial.tap(piece.id).move { return (piece.id, trial, true) }
+            return (piece.id, trial, false)
+        }
+        return all.filter(\.slid) + all.filter { !$0.slid }
+    }
+
     /// Hammer: takes one candy (or stone) off the board. No points.
     @discardableResult
     public mutating func smash(_ id: Int) -> Bool {
