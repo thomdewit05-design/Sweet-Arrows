@@ -1,58 +1,154 @@
 #!/usr/bin/env python3
-"""Turns the raw simulator screenshots into App Store screenshots with a headline.
+"""Turns the raw simulator screenshots into App Store screenshots with a headline, in every language.
 
-Input:  docs/appstore/raw/<lang>-<n>-<name>.png  (from the "App Store screenshots" workflow)
-Output: docs/appstore/<lang>/<n>-<name>.png, 1320 x 2868 (6.9-inch iPhone, accepted for all iPhones)
-        docs/appstore/<lang>-6.3/<n>-<name>.png, 1206 x 2622 (the 6.1/6.3-inch slot)
-        docs/appstore/<lang>-ipad/<n>-<name>.png, 2064 x 2752 (13-inch iPad, from raw/ipad-<lang>-...)
+Input:  <raw>/<lang>-<n>-<name>.png and <raw>/ipad-<lang>-<n>-<name>.png
+        (from the "App Store screenshots" workflow); headlines from Tools/AppStore/headlines.json.
+Output: <out>/<lang>/<n>-<name>.png, 1320 x 2868 (6.9-inch iPhone, accepted for all iPhones)
+        <out>/<lang>-6.3/<n>-<name>.png, 1206 x 2622 (the 6.1/6.3-inch slot)
+        <out>/<lang>-ipad/<n>-<name>.png, 2064 x 2752 (13-inch iPad)
+        <out>/preview/*.jpg, contact sheets with every language (with --preview)
 
-Run: python3 Tools/AppStore/frame_screenshots.py
+Fonts: Fredoka for Latin text it covers; Noto Sans for other Latin and Cyrillic (pl, tr, vi, ru);
+Noto Sans CJK / Arabic / Devanagari / Thai for the other scripts (apt: fonts-noto-cjk fonts-noto-core
+). Arabic, Hindi and Thai need Pillow with raqm (apt: libraqm0).
+
+Run: python3 Tools/AppStore/frame_screenshots.py [--raw DIR] [--out DIR] [--languages "de fr"] [--preview]
 """
+import argparse
+import glob
+import json
 import math
 import os
 import random
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-RAW = os.path.join(ROOT, "docs", "appstore", "raw")
-OUT = os.path.join(ROOT, "docs", "appstore")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..")
 FONTS = os.path.join(ROOT, "SweetArrows", "Resources", "Fonts")
-W, H = 1320, 2868
 SMALL = (1206, 2622)  # iPhone 6.1"/6.3"
+RAQM = features.check("raqm")
+
+# Order in the App Store, raw file name and background colors. Headlines come from headlines.json.
+SHOTS = [
+    ("1-game", "1-game-01", (0xFF5C8A, 0xA259FF)),
+    ("2-home", "2-home", (0x4CC9F0, 0x5B6CFF)),
+    ("3-result", "3-result", (0xA259FF, 0x5B6CFF)),
+    ("4-shop", "4-shop", (0x3DDC97, 0x1FA2A8)),
+    ("5-gift", "5-gift", (0xFFC93C, 0xFF7A3D)),
+]
 
 # Layout per device: canvas, headline area (top, height), title and subtitle font sizes, screen width in the frame.
 LAYOUTS = {
-    "iphone": dict(size=(1320, 2868), text_top=120, text_h=430, title=128, title_min=88, sub=58, sub_h=72,
+    "iphone": dict(size=(1320, 2868), text_top=120, text_h=430, title=128, title_min=80, sub=58, sub_h=72,
                    screen_w=1000, bezel=26, radius=110, bottom=70),
-    "ipad": dict(size=(2064, 2752), text_top=90, text_h=520, title=150, title_min=110, sub=72, sub_h=90,
+    "ipad": dict(size=(2064, 2752), text_top=90, text_h=520, title=150, title_min=100, sub=72, sub_h=90,
                  screen_w=1440, bezel=36, radius=70, bottom=90),
 }
 L = LAYOUTS["iphone"]
+W, H = L["size"]
 
-# Order in the App Store, raw file name, background colors, headline and line below, per language.
-SHOTS = [
-    ("1-game", "1-game-01", (0xFF5C8A, 0xA259FF), {
-        "nl": ("Tik. Glijd. Plop!", "Zet 3 snoepjes van een kleur op een rij"),
-        "en": ("Tap. Slide. Pop!", "Line up 3 candies of a color"),
-    }),
-    ("2-home", "2-home", (0x4CC9F0, 0x5B6CFF), {
-        "nl": ("Elke dag nieuwe opdrachten", "Stijg in level en houd je reeks vast"),
-        "en": ("New missions every day", "Level up and keep your streak going"),
-    }),
-    ("3-result", "3-result", (0xA259FF, 0x5B6CFF), {
-        "nl": ("Verbreek je record", "Hoe sneller het gaat, hoe meer punten"),
-        "en": ("Beat your record", "The faster it gets, the more you score"),
-    }),
-    ("4-shop", "4-shop", (0x3DDC97, 0x1FA2A8), {
-        "nl": ("Nieuwe looks voor je snoep", "Verdien munten en kies je stijl"),
-        "en": ("New looks for your candy", "Earn coins and pick your style"),
-    }),
-    ("5-gift", "5-gift", (0xFFC93C, 0xFF7A3D), {
-        "nl": ("Elke dag een cadeau", "Speel vaker op rij voor grotere cadeaus"),
-        "en": ("A gift every day", "Play days in a row for bigger gifts"),
-    }),
-]
+FONT_DIRS = ["/usr/share/fonts", "/usr/local/share/fonts", "/System/Library/Fonts", "/Library/Fonts"]
+# Per language: (bold file, regular/medium file, face index in a .ttc).
+SCRIPT_FONTS = {
+    "ja": ("NotoSansCJK-Bold.ttc", "NotoSansCJK-Regular.ttc", 0),
+    "ko": ("NotoSansCJK-Bold.ttc", "NotoSansCJK-Regular.ttc", 1),
+    "zh-Hans": ("NotoSansCJK-Bold.ttc", "NotoSansCJK-Regular.ttc", 2),
+    "zh-Hant": ("NotoSansCJK-Bold.ttc", "NotoSansCJK-Regular.ttc", 3),
+    "ar": ("NotoSansArabic-Bold.ttf", "NotoSansArabic-Regular.ttf", 0),
+    "hi": ("NotoSansDevanagari-Bold.ttf", "NotoSansDevanagari-Regular.ttf", 0),
+    "th": ("NotoSansThai-Bold.ttf", "NotoSansThai-Regular.ttf", 0),
+}
+LATIN_FALLBACK = ("NotoSans-Bold.ttf", "NotoSans-Regular.ttf", 0)
+FREDOKA = (os.path.join(FONTS, "Fredoka-Bold.ttf"), os.path.join(FONTS, "Fredoka-Medium.ttf"), 0)
+# Scripts written without spaces between words: wrap them between characters.
+CHAR_WRAP = {"ja", "zh-Hans", "zh-Hant"}
+NO_LINE_START = set("。、，．！？」』）：；…ー")
+LANGUAGE_TAGS = {"zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "pt-BR": "pt"}
+
+
+def find_font(name):
+    if os.path.isabs(name):
+        return name if os.path.exists(name) else None
+    for folder in FONT_DIRS:
+        hits = glob.glob(os.path.join(folder, "**", name), recursive=True)
+        if hits:
+            return hits[0]
+    return None
+
+
+def fredoka_covers(text):
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        return all(ord(ch) < 0x250 for ch in text)  # rough guess without fontTools
+    cmap = TTFont(FREDOKA[0]).getBestCmap()
+    return all(ord(ch) in cmap or ch.isspace() for ch in text)
+
+
+def fonts_for(lang, texts):
+    """(bold path, medium path, index) for a language, checked to exist."""
+    if lang in SCRIPT_FONTS:
+        choice = SCRIPT_FONTS[lang]
+    elif all(fredoka_covers(t) for pair in texts for t in pair):
+        choice = FREDOKA
+    else:
+        choice = LATIN_FALLBACK
+    bold, medium = find_font(choice[0]), find_font(choice[1])
+    if not bold or not medium:
+        raise SystemExit(f"Font for {lang} not found: {choice[:2]}. Install fonts-noto-cjk fonts-noto-core.")
+    return bold, medium, choice[2]
+
+
+class Typesetter:
+    """Draws one language's text: font choice, right-to-left and line wrapping."""
+
+    def __init__(self, lang, texts):
+        self.lang = lang
+        self.bold, self.medium, self.index = fonts_for(lang, texts)
+        self.rtl = lang == "ar"
+        if lang in ("ar", "hi", "th") and not RAQM:
+            raise SystemExit(f"{lang} needs Pillow with raqm (apt install libraqm0).")
+        self.options = {}
+        if RAQM:
+            self.options = {"direction": "rtl" if self.rtl else "ltr",
+                            "language": LANGUAGE_TAGS.get(lang, lang)}
+
+    def font(self, size, bold=True):
+        engine = ImageFont.Layout.RAQM if RAQM else ImageFont.Layout.BASIC
+        return ImageFont.truetype(self.bold if bold else self.medium, size, index=self.index, layout_engine=engine)
+
+    def length(self, draw, text, font):
+        return draw.textlength(text, font=font, **self.options)
+
+    def wrap(self, draw, text, font, width):
+        if self.lang in CHAR_WRAP:
+            units, joiner = list(text), ""
+        else:
+            units, joiner = text.split(), " "
+        lines, line = [], ""
+        for unit in units:
+            trial = f"{line}{joiner}{unit}" if line else unit
+            if self.length(draw, trial, font) <= width or not line or unit in NO_LINE_START:
+                line = trial
+            else:
+                lines.append(line)
+                line = unit
+        lines.append(line)
+        return lines
+
+    def fit(self, draw, text, size, smallest, width, bold):
+        """Largest font size at which the text takes at most two lines that all fit the width."""
+        while True:
+            font = self.font(size, bold)
+            lines = self.wrap(draw, text, font, width)
+            fits = len(lines) <= 2 and all(self.length(draw, l, font) <= width for l in lines)
+            if fits or size <= smallest:
+                return font, lines, size
+            size -= 4
+
+    def draw(self, draw, xy, text, font, fill):
+        draw.text(xy, text, font=font, fill=fill, **self.options)
 
 
 def rgb(hex_color):
@@ -90,49 +186,29 @@ def sprinkles(image, seed):
     return Image.alpha_composite(image, layer)
 
 
-def wrap(draw, text, font, width):
-    words, lines, line = text.split(), [], ""
-    for word in words:
-        trial = f"{line} {word}".strip()
-        if draw.textlength(trial, font=font) <= width or not line:
-            line = trial
-        else:
-            lines.append(line)
-            line = word
-    lines.append(line)
-    return lines
-
-
-def text_block(image, title, subtitle):
+def text_block(image, setter, title, subtitle):
     draw = ImageDraw.Draw(image)
-    size = L["title"]
-    while True:
-        title_font = ImageFont.truetype(os.path.join(FONTS, "Fredoka-Bold.ttf"), size)
-        lines = wrap(draw, title, title_font, W - 140)
-        if len(lines) <= 2 or size <= L["title_min"]:
-            break
-        size -= 6
-    sub_font = ImageFont.truetype(os.path.join(FONTS, "Fredoka-Medium.ttf"), L["sub"])
-    sub_lines = wrap(draw, subtitle, sub_font, W - 160)
-    line_h, sub_h = int(size * 1.12), L["sub_h"]
+    title_font, lines, size = setter.fit(draw, title, L["title"], L["title_min"], W - 140, bold=True)
+    sub_font, sub_lines, sub_size = setter.fit(draw, subtitle, L["sub"], int(L["sub"] * 0.7), W - 160, bold=False)
+    line_h, sub_h = int(size * 1.18), int(L["sub_h"] * sub_size / L["sub"])
     total = line_h * len(lines) + 30 + sub_h * len(sub_lines)
     y = L["text_top"] + (L["text_h"] - total) // 2
 
     shadow = Image.new("RGBA", image.size, (0, 0, 0, 0))
     shadow_draw = ImageDraw.Draw(shadow)
     for i, line in enumerate(lines):
-        x = (W - draw.textlength(line, font=title_font)) / 2
-        shadow_draw.text((x, y + i * line_h + 8), line, font=title_font, fill=(60, 20, 70, 110))
+        x = (W - setter.length(draw, line, title_font)) / 2
+        setter.draw(shadow_draw, (x, y + i * line_h + 8), line, title_font, (60, 20, 70, 110))
     shadow = shadow.filter(ImageFilter.GaussianBlur(6))
     image.alpha_composite(shadow)
     draw = ImageDraw.Draw(image)
     for i, line in enumerate(lines):
-        x = (W - draw.textlength(line, font=title_font)) / 2
-        draw.text((x, y + i * line_h), line, font=title_font, fill="white")
+        x = (W - setter.length(draw, line, title_font)) / 2
+        setter.draw(draw, (x, y + i * line_h), line, title_font, "white")
     y += line_h * len(lines) + 30
     for i, line in enumerate(sub_lines):
-        x = (W - draw.textlength(line, font=sub_font)) / 2
-        draw.text((x, y + i * sub_h), line, font=sub_font, fill=(255, 255, 255, 235))
+        x = (W - setter.length(draw, line, sub_font)) / 2
+        setter.draw(draw, (x, y + i * sub_h), line, sub_font, (255, 255, 255, 235))
 
 
 def phone(image, shot):
@@ -155,33 +231,72 @@ def phone(image, shot):
     image.paste(shot, (x + bezel, y + bezel), mask)
 
 
+def contact_sheet(paths, out_path, columns=7, thumb_w=300):
+    """One small picture per language, to look at all of them at once."""
+    if not paths:
+        return
+    thumbs = []
+    for lang, path in paths:
+        img = Image.open(path).convert("RGB")
+        img = img.resize((thumb_w, round(img.height * thumb_w / img.width)), Image.LANCZOS)
+        thumbs.append((lang, img))
+    th = thumbs[0][1].height
+    rows = math.ceil(len(thumbs) / columns)
+    sheet = Image.new("RGB", (columns * (thumb_w + 20) + 20, rows * (th + 60) + 20), (250, 245, 238))
+    draw = ImageDraw.Draw(sheet)
+    label_font = ImageFont.truetype(FREDOKA[0], 30)
+    for i, (lang, img) in enumerate(thumbs):
+        x, y = 20 + (i % columns) * (thumb_w + 20), 20 + (i // columns) * (th + 60)
+        sheet.paste(img, (x, y + 44))
+        draw.text((x, y), lang, font=label_font, fill=(70, 40, 60))
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    sheet.save(out_path, quality=85)
+
+
 def main():
     global W, H, L
-    made = 0
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--raw", default=os.path.join(ROOT, "docs", "appstore", "raw"))
+    parser.add_argument("--out", default=os.path.join(ROOT, "docs", "appstore"))
+    parser.add_argument("--languages", default="", help='e.g. "de fr ja"; default: every language in headlines.json')
+    parser.add_argument("--preview", action="store_true", help="also write contact sheets to <out>/preview")
+    args = parser.parse_args()
+
+    headlines = {k: v for k, v in json.load(open(os.path.join(HERE, "headlines.json"), encoding="utf-8")).items()
+                 if not k.startswith("_")}
+    languages = args.languages.split() or list(headlines)
+    made, sheets = 0, {}
     for device in ("iphone", "ipad"):
         L = LAYOUTS[device]
         W, H = L["size"]
         prefix = "ipad-" if device == "ipad" else ""
-        for lang in ("nl", "en"):
-            out_dir = os.path.join(OUT, f"{lang}-ipad" if device == "ipad" else lang)
-            for index, (name, raw, colors, texts) in enumerate(SHOTS):
-                source = os.path.join(RAW, f"{prefix}{lang}-{raw}.png")
+        for lang in languages:
+            texts = headlines[lang]
+            setter = None
+            out_dir = os.path.join(args.out, f"{lang}-ipad" if device == "ipad" else lang)
+            for index, (name, raw, colors) in enumerate(SHOTS):
+                source = os.path.join(args.raw, f"{prefix}{lang}-{raw}.png")
                 if not os.path.exists(source):
-                    print("missing", source)
                     continue
+                setter = setter or Typesetter(lang, texts)
                 os.makedirs(out_dir, exist_ok=True)
                 image = sprinkles(gradient(*colors), seed=index)
-                text_block(image, *texts[lang])
+                text_block(image, setter, *texts[index])
                 phone(image, Image.open(source))
                 image = image.convert("RGB")
-                image.save(os.path.join(out_dir, f"{name}.png"), optimize=True)
+                path = os.path.join(out_dir, f"{name}.png")
+                image.save(path)
+                sheets.setdefault((device, name), []).append((lang, path))
                 if device == "iphone":
                     # The same picture for the iPhone 6.1"/6.3" slot (App Store Connect takes 1206 x 2622 there).
-                    small_dir = os.path.join(OUT, f"{lang}-6.3")
+                    small_dir = os.path.join(args.out, f"{lang}-6.3")
                     os.makedirs(small_dir, exist_ok=True)
-                    image.resize(SMALL, Image.LANCZOS).save(os.path.join(small_dir, f"{name}.png"), optimize=True)
+                    image.resize(SMALL, Image.LANCZOS).save(os.path.join(small_dir, f"{name}.png"))
                 made += 1
-    print(f"made {made} screenshots")
+    if args.preview:
+        for (device, name), paths in sheets.items():
+            contact_sheet(paths, os.path.join(args.out, "preview", f"{device}-{name}.jpg"))
+    print(f"made {made} screenshots (raqm: {RAQM})")
 
 
 if __name__ == "__main__":
