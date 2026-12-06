@@ -1,0 +1,132 @@
+name: Preview video and promo clips
+
+# Records the demo game playing itself (Demo.swift, -demoAutoplay) on the largest iPhone and iPad simulators,
+# then cuts the App Store preview videos and short clips for TikTok, Reels and Shorts
+# (Tools/Promo/make_videos.py). Result: one ZIP "promo-videos" and stills in docs/promo/preview.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/preview-video.yml
+      - SweetArrowsUITests/PreviewVideoTests.swift
+      - Tools/Promo/**
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iphone, ipad]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -n 1)"
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Pick the simulator
+        id: sim
+        run: |
+          if [ "${{ matrix.device }}" = ipad ]; then FAMILY=iPad; MARKER=13-inch; else FAMILY=iPhone; MARKER="Pro Max"; fi
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          family, marker = sys.argv[1], sys.argv[2]
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted((k for k in devices if "iOS" in k), key=lambda k: [int(p) for p in k.split("iOS-")[-1].split("-")])
+          for runtime in reversed(ios):
+              found = [d for d in devices[runtime] if d["name"].startswith(family) and marker in d["name"]]
+              if found:
+                  print(sorted(found, key=lambda d: d["name"])[-1]["udid"]); break
+          ' "$FAMILY" "$MARKER")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID"
+          xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active \
+            --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project SweetArrows.xcodeproj -scheme SweetArrows \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO | grep -E "error:|\*\* " || true
+      - name: Record the demo game
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          mkdir -p ~/take
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force ~/take/raw.mov 2> ~/take/record.log &
+          RECORDER=$!
+          for i in $(seq 1 50); do grep -q "Recording started" ~/take/record.log && break; sleep 0.2; done
+          python3 -c "import time; print(time.time())" > ~/take/start.txt
+          set -o pipefail
+          TEST_RUNNER_PREVIEW_VIDEO=1 xcodebuild test-without-building -project SweetArrows.xcodeproj \
+            -scheme SweetArrows -destination "id=$UDID" -derivedDataPath build \
+            -only-testing:SweetArrowsUITests/PreviewVideoTests | grep -E "error:|Test Case|\*\* TEST" || true
+          kill -INT $RECORDER; wait $RECORDER || true
+          BUNDLE=$(grep -h "^SWEETARROWS_BUNDLE_ID" Config/Shared.xcconfig | sed 's/.*= *//')
+          DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)
+          cp "$DATA/Documents/autoplay.log" ~/take/
+          wc -l ~/take/autoplay.log
+          ls -la ~/take
+      - uses: actions/upload-artifact@v4
+        with:
+          name: take-${{ matrix.device }}
+          path: |
+            ~/take/raw.mov
+            ~/take/start.txt
+            ~/take/autoplay.log
+          if-no-files-found: error
+
+  edit:
+    needs: record
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: take-iphone
+          path: take/iphone
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: take-ipad
+          path: take/ipad
+      - name: ffmpeg, numpy and Pillow
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          pip install --quiet numpy pillow
+      - name: Cut the videos
+        run: python3 Tools/Promo/make_videos.py --raw take --out "Sweet Arrows promo" --preview
+      - name: Check the App Store previews
+        run: |
+          for f in "Sweet Arrows promo/App Store preview/"*.mp4; do
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,channels \
+              -show_entries format=duration -of compact "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promo-videos
+          path: |
+            Sweet Arrows promo
+            !Sweet Arrows promo/preview
+      - name: Commit the stills
+        run: |
+          rm -rf docs/promo/preview && mkdir -p docs/promo/preview
+          cp "Sweet Arrows promo/preview/"*.jpg docs/promo/preview/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/promo/preview
+          git commit -m "Promo video stills [skip ci]" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep 5
+          done
