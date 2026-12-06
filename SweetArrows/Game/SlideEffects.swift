@@ -111,8 +111,10 @@ final class SlideEffects: SKNode {
     // MARK: Words
 
     /// Big praise word, letter by letter like an arcade sign (and an optional second line).
-    /// From level 4 the letters cycle through the candy colors.
-    func praise(_ text: String, subtitle: String?, level: Int, at position: CGPoint, cell: CGFloat) {
+    /// From level 4 the letters cycle through the candy colors. The word shrinks to fit `maxWidth`.
+    /// Scripts whose letters join or combine (Arabic, Hindi, Thai…) are drawn as one word, so they stay readable.
+    func praise(_ text: String, subtitle: String?, level: Int, at position: CGPoint, cell: CGFloat,
+                maxWidth: CGFloat = .greatestFiniteMagnitude) {
         let root = SKNode()
         root.position = position
         root.zPosition = 5
@@ -120,8 +122,8 @@ final class SlideEffects: SKNode {
         let size = cell * (0.75 + CGFloat(min(level, 5)) * 0.12)
         let mainColor = UIColor(hex: palette[level % palette.count])
 
-        // Lay the letters out side by side, centred.
-        let letters = text.map { String($0) }
+        // Lay the letters out side by side, centred (or the whole word at once for joined scripts).
+        let letters = Self.drawsWholeWord(text) ? [text] : text.map { String($0) }
         let widths = letters.map { letter -> CGFloat in
             let probe = SKLabelNode(text: letter)
             probe.fontName = Theme.spriteFontName
@@ -129,6 +131,9 @@ final class SlideEffects: SKNode {
             return letter == " " ? size * 0.3 : probe.frame.width
         }
         let total = widths.reduce(0, +)
+        if total > maxWidth, total > 0 {
+            root.setScale(maxWidth / total)
+        }
         var x = -total / 2
         var letterNodes: [SKNode] = []
         for (index, letter) in letters.enumerated() {
@@ -183,6 +188,22 @@ final class SlideEffects: SKNode {
             .group([.moveBy(x: 0, y: cell * 0.8, duration: 0.3), .fadeOut(withDuration: 0.3)]),
             .removeFromParent(),
         ]))
+    }
+
+    /// True for scripts where letters change shape with their neighbours or carry combining marks.
+    static func drawsWholeWord(_ text: String) -> Bool {
+        text.unicodeScalars.contains { scalar in
+            switch scalar.value {
+            case 0x0590...0x08FF,  // Hebrew, Arabic, Syriac, Thaana
+                 0x0900...0x0DFF,  // Devanagari and the other Indic scripts
+                 0x0E00...0x0EFF,  // Thai, Lao
+                 0x1000...0x109F,  // Myanmar
+                 0xFB1D...0xFDFF, 0xFE70...0xFEFF:  // presentation forms
+                true
+            default:
+                false
+            }
+        }
     }
 
     /// "+30" floats up from where the candy landed.

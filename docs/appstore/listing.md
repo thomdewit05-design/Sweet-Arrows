@@ -1,8 +1,25 @@
 # App Store-teksten — Sweet Arrows
 
-Klaar om in App Store Connect te plakken. Deze teksten passen bij de app zoals hij nu is (build 13, zonder spelmodi, Prijzen of widget) (App Store → je app → versie 1.0 → per taal).
-Maak eerst **Nederlands** en **Engels (VS)** aan; de andere talen vallen terug op Engels.
+**Alle 19 talen** staan in `docs/appstore/listing/<taal>.md` (naam, subtitel, promotietekst, beschrijving,
+trefwoorden, nieuw in 1.0.1). Ze zitten ook als "App Store-tekst.txt" in de map van elke taal in de screenshot-ZIP
+(workflow "App Store screenshots" → artifact `appstore-screenshots`).
+Hieronder staan de algemene instellingen en de oorspronkelijke Nederlandse en Engelse teksten van versie 1.0.
 De lengtes zijn gecontroleerd (`python3 Tools/AppStore/check_listing.py`).
+
+Talen in App Store Connect (App-informatie → taal toevoegen; een taal die er niet tussen staat, sla je over):
+
+| Code | App Store Connect | Code | App Store Connect |
+|---|---|---|---|
+| en | Engels (VS) | ru | Russisch |
+| nl | Nederlands | ja | Japans |
+| de | Duits | ko | Koreaans |
+| fr | Frans | zh-Hans | Chinees (vereenvoudigd) |
+| es | Spaans (Spanje) | zh-Hant | Chinees (traditioneel) |
+| it | Italiaans | ar | Arabisch |
+| pt-BR | Portugees (Brazilië) | hi | Hindi |
+| pl | Pools | id | Indonesisch |
+| tr | Turks | th | Thai |
+| vi | Vietnamees | | |
 
 ## Algemeen (één keer invullen)
 

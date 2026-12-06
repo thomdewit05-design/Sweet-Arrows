@@ -16,9 +16,24 @@ final class ScreenshotTests: XCTestCase {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
 
+    /// Every language of the App Store page, with the region used for numbers and dates.
+    private static let locales: [String: String] = [
+        "en": "en_US", "nl": "nl_NL", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "it": "it_IT",
+        "pt-BR": "pt_BR", "pl": "pl_PL", "tr": "tr_TR", "ru": "ru_RU", "ja": "ja_JP", "ko": "ko_KR",
+        "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "ar": "ar_SA", "hi": "hi_IN", "id": "id_ID",
+        "th": "th_TH", "vi": "vi_VN",
+    ]
+
+    /// The workflow picks the languages with SCREENSHOT_LANGUAGES ("de fr ja"); all of them when unset.
+    private var languages: [String] {
+        let wanted = ProcessInfo.processInfo.environment["SCREENSHOT_LANGUAGES"]?
+            .split(separator: " ").map(String.init) ?? []
+        return wanted.isEmpty ? Self.locales.keys.sorted() : wanted
+    }
+
     @MainActor
     func testAppStoreScreenshots() {
-        for language in ["nl", "en"] {
+        for language in languages {
             shootMainScreens(language)
             shootResult(language)
             shootGift(language)
@@ -30,7 +45,7 @@ final class ScreenshotTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = [
             "-uiTesting", "-demo", "-AppleLanguages", "(\(language))",
-            "-AppleLocale", language == "nl" ? "nl_NL" : "en_US",
+            "-AppleLocale", Self.locales[language] ?? "en_US",
         ] + extra
         app.launch()
         return app
@@ -56,7 +71,8 @@ final class ScreenshotTests: XCTestCase {
         sleep(2)
         // In the demo the showcase move happens on this tap; catch the celebration right after it.
         app.descendants(matching: .any)["board"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        for frame in 0..<12 {
+        // Three frames are enough to catch the combo; frame 01 goes on the App Store.
+        for frame in 0..<3 {
             usleep(150_000)
             save("\(language)-1-game-\(String(format: "%02d", frame))")
         }

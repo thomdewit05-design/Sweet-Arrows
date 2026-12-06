@@ -1,0 +1,136 @@
+{
+  "_comment": "Headline and line below for the 5 App Store screenshots (game, home, result, shop, gift), per language. Coins, boosters and other terms match Localizable.xcstrings.",
+  "en": [
+    ["Tap. Slide. Pop!", "Line up 3 candies of a color"],
+    ["New missions every day", "Level up and keep your streak going"],
+    ["Beat your record", "The faster it gets, the more you score"],
+    ["New looks for your candy", "Earn coins and pick your style"],
+    ["A gift every day", "Play days in a row for bigger gifts"]
+  ],
+  "nl": [
+    ["Tik. Glijd. Plop!", "Zet 3 snoepjes van een kleur op een rij"],
+    ["Elke dag nieuwe opdrachten", "Stijg in level en houd je reeks vast"],
+    ["Verbreek je record", "Hoe sneller het gaat, hoe meer punten"],
+    ["Nieuwe looks voor je snoep", "Verdien munten en kies je stijl"],
+    ["Elke dag een cadeau", "Speel vaker op rij voor grotere cadeaus"]
+  ],
+  "de": [
+    ["Tippen. Gleiten. Plopp!", "Bilde Reihen aus 3 gleichfarbigen Süßigkeiten"],
+    ["Jeden Tag neue Aufgaben", "Steig im Level auf und halte deine Serie"],
+    ["Knack deinen Rekord", "Je schneller es wird, desto mehr Punkte"],
+    ["Neue Looks für deine Süßigkeiten", "Verdiene Münzen und wähle deinen Stil"],
+    ["Jeden Tag ein Geschenk", "Spiel täglich für größere Geschenke"]
+  ],
+  "fr": [
+    ["Touche. Glisse. Pop !", "Aligne 3 bonbons de la même couleur"],
+    ["De nouvelles missions chaque jour", "Monte de niveau et garde ta série"],
+    ["Bats ton record", "Plus ça va vite, plus tu marques"],
+    ["De nouveaux looks pour tes bonbons", "Gagne des pièces et choisis ton style"],
+    ["Un cadeau chaque jour", "Joue plusieurs jours d'affilée pour de plus gros cadeaux"]
+  ],
+  "es": [
+    ["Toca. Desliza. ¡Pop!", "Junta 3 dulces del mismo color"],
+    ["Nuevas misiones cada día", "Sube de nivel y mantén tu racha"],
+    ["Supera tu récord", "Cuanto más rápido, más puntos"],
+    ["Nuevos looks para tus dulces", "Gana monedas y elige tu estilo"],
+    ["Un regalo cada día", "Juega días seguidos para regalos más grandes"]
+  ],
+  "it": [
+    ["Tocca. Scivola. Pop!", "Allinea 3 caramelle dello stesso colore"],
+    ["Nuove missioni ogni giorno", "Sali di livello e mantieni la serie"],
+    ["Batti il tuo record", "Più va veloce, più punti fai"],
+    ["Nuovi look per le tue caramelle", "Guadagna monete e scegli il tuo stile"],
+    ["Un regalo ogni giorno", "Gioca più giorni di fila per regali più grandi"]
+  ],
+  "pt-BR": [
+    ["Toque. Deslize. Pop!", "Alinhe 3 doces da mesma cor"],
+    ["Novas missões todo dia", "Suba de nível e mantenha sua sequência"],
+    ["Supere seu recorde", "Quanto mais rápido, mais pontos"],
+    ["Novos visuais para seus doces", "Ganhe moedas e escolha seu estilo"],
+    ["Um presente todo dia", "Jogue dias seguidos para presentes maiores"]
+  ],
+  "pl": [
+    ["Stuknij. Przesuń. Pyk!", "Ułóż 3 cukierki w jednym kolorze"],
+    ["Codziennie nowe zadania", "Zdobywaj poziomy i utrzymuj serię"],
+    ["Pobij swój rekord", "Im szybciej, tym więcej punktów"],
+    ["Nowy wygląd twoich słodyczy", "Zbieraj monety i wybierz swój styl"],
+    ["Codziennie prezent", "Graj dzień po dniu, by dostać większe prezenty"]
+  ],
+  "tr": [
+    ["Dokun. Kaydır. Patlat!", "Aynı renkten 3 şekeri yan yana getir"],
+    ["Her gün yeni görevler", "Seviye atla ve serini koru"],
+    ["Rekorunu kır", "Oyun hızlandıkça daha çok puan"],
+    ["Şekerlerine yeni görünümler", "Jeton kazan, tarzını seç"],
+    ["Her gün bir hediye", "Üst üste oyna, hediyeler büyüsün"]
+  ],
+  "ru": [
+    ["Нажми. Двигай. Лопай!", "Собирай 3 конфеты одного цвета"],
+    ["Новые задания каждый день", "Повышай уровень и держи серию"],
+    ["Побей свой рекорд", "Чем быстрее, тем больше очков"],
+    ["Новый вид для твоих сладостей", "Зарабатывай монеты и выбирай стиль"],
+    ["Подарок каждый день", "Играй дни подряд — подарки больше"]
+  ],
+  "ja": [
+    ["タップ。スライド。ポン！", "同じ色のキャンディを3つそろえよう"],
+    ["毎日新しいミッション", "レベルを上げて連続記録をキープ"],
+    ["自己ベストを更新しよう", "スピードが上がるほど高得点"],
+    ["キャンディを着せ替え", "コインをためて好きなスタイルに"],
+    ["毎日プレゼント", "続けて遊ぶほど豪華になる"]
+  ],
+  "ko": [
+    ["탭. 슬라이드. 팡!", "같은 색 사탕 3개를 나란히"],
+    ["매일 새로운 미션", "레벨업하고 연속 기록을 이어가요"],
+    ["내 기록을 깨 보세요", "빨라질수록 점수도 쑥쑥"],
+    ["사탕에 새로운 스타일을", "코인을 모아 스타일을 골라요"],
+    ["매일 받는 선물", "연속으로 플레이하면 선물이 커져요"]
+  ],
+  "zh-Hans": [
+    ["点击。滑动。消除！", "把3颗同色糖果连成一排"],
+    ["每天都有新任务", "升级并保持连续纪录"],
+    ["打破你的纪录", "速度越快，得分越高"],
+    ["给糖果换新装", "赚取金币，挑选你的风格"],
+    ["每天一份礼物", "连续游玩，礼物更丰厚"]
+  ],
+  "zh-Hant": [
+    ["點擊。滑動。消除！", "把3顆同色糖果連成一排"],
+    ["每天都有新任務", "升級並保持連續紀錄"],
+    ["打破你的紀錄", "速度越快，得分越高"],
+    ["幫糖果換新裝", "賺取金幣，挑選你的風格"],
+    ["每天一份禮物", "連續遊玩，禮物更豐富"]
+  ],
+  "ar": [
+    ["اضغط. اسحب. فرقع!", "صُفّ 3 حلويات من اللون نفسه"],
+    ["مهام جديدة كل يوم", "ارتقِ بمستواك وحافظ على سلسلتك"],
+    ["حطّم رقمك القياسي", "كلما زادت السرعة زادت النقاط"],
+    ["إطلالات جديدة لحلواك", "اجمع العملات واختر أسلوبك"],
+    ["هدية كل يوم", "العب أيامًا متتالية لهدايا أكبر"]
+  ],
+  "hi": [
+    ["टैप करो। फिसलाओ। फोड़ो!", "एक रंग की 3 कैंडी एक लाइन में लगाओ"],
+    ["हर दिन नए मिशन", "लेवल बढ़ाओ और अपनी स्ट्रीक बनाए रखो"],
+    ["अपना रिकॉर्ड तोड़ो", "जितनी तेज़ी, उतने ज़्यादा पॉइंट"],
+    ["अपनी कैंडी को नया लुक दो", "सिक्के कमाओ और अपना स्टाइल चुनो"],
+    ["हर दिन एक तोहफ़ा", "लगातार खेलो, बड़े तोहफ़े पाओ"]
+  ],
+  "id": [
+    ["Ketuk. Geser. Pop!", "Jajarkan 3 permen berwarna sama"],
+    ["Misi baru setiap hari", "Naik level dan jaga runtutanmu"],
+    ["Pecahkan rekormu", "Makin cepat, makin banyak poin"],
+    ["Tampilan baru untuk permenmu", "Kumpulkan koin dan pilih gayamu"],
+    ["Hadiah setiap hari", "Main berhari-hari berturut-turut untuk hadiah lebih besar"]
+  ],
+  "th": [
+    ["แตะ ไถล ป๊อป", "เรียงลูกกวาดสีเดียวกันสามเม็ด"],
+    ["ภารกิจใหม่ทุกวัน", "เลเวลอัปและรักษาสถิติต่อเนื่อง"],
+    ["ทำลายสถิติของคุณ", "ยิ่งเร็ว ยิ่งได้คะแนนมาก"],
+    ["ลุคใหม่ให้ลูกกวาดของคุณ", "สะสมเหรียญแล้วเลือกสไตล์"],
+    ["ของขวัญทุกวัน", "เล่นต่อเนื่องทุกวัน ของขวัญยิ่งใหญ่"]
+  ],
+  "vi": [
+    ["Chạm. Trượt. Nổ!", "Xếp 3 viên kẹo cùng màu thành hàng"],
+    ["Nhiệm vụ mới mỗi ngày", "Lên cấp và giữ chuỗi ngày chơi"],
+    ["Phá kỷ lục của bạn", "Càng nhanh, điểm càng cao"],
+    ["Diện mạo mới cho kẹo", "Kiếm xu và chọn phong cách"],
+    ["Quà mỗi ngày", "Chơi liên tục để nhận quà lớn hơn"]
+  ]
+}

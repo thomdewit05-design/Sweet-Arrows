@@ -1,23 +1,37 @@
 name: App Store screenshots
 
-# Makes the App Store screenshots (Dutch and English) on the largest iPhone and iPad simulators from the demo
-# account, and commits the raw PNGs to docs/appstore/raw on the branch it ran on.
-# Tools/AppStore/frame_screenshots.py then adds the headlines.
+# Makes the App Store screenshots in every language of the App Store page, on the largest iPhone and iPad
+# simulators, from the demo account. Four jobs shoot in parallel (2 devices x 2 language groups); the last
+# job adds the headlines (Tools/AppStore/frame_screenshots.py) and uploads one ZIP with a folder per
+# language ("appstore-screenshots"), plus contact sheets committed to docs/appstore/preview.
 on:
   workflow_dispatch:
+    inputs:
+      languages:
+        description: 'Languages, e.g. "de fr ja" (empty = all 19)'
+        required: false
+        default: ""
   push:
     paths:
       - .github/workflows/screenshots.yml
       - SweetArrowsUITests/ScreenshotTests.swift
       - SweetArrows/App/Demo.swift
+      - Tools/AppStore/headlines.json
 
 permissions:
   contents: write
 
 jobs:
-  shots:
+  shoot:
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iphone, ipad]
+        group:
+          - "en nl de fr es it pt-BR pl tr ru"
+          - "ja ko zh-Hans zh-Hant ar hi id th vi"
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
@@ -26,11 +40,23 @@ jobs:
         run: brew install xcodegen
       - name: Generate project
         run: xcodegen generate
-      - name: Pick the largest iPhone and iPad
+      - name: Languages for this job
+        id: langs
+        run: |
+          WANTED="${{ github.event.inputs.languages }}"
+          GROUP="${{ matrix.group }}"
+          if [ -z "$WANTED" ]; then LIST="$GROUP"; else
+            LIST=""; for l in $WANTED; do case " $GROUP " in *" $l "*) LIST="$LIST $l";; esac; done
+          fi
+          LIST=$(echo $LIST)
+          echo "list=$LIST" >> "$GITHUB_OUTPUT"
+          echo "Languages: ${LIST:-none}"
+      - name: Pick the simulator
+        if: steps.langs.outputs.list != ''
         id: sim
         run: |
-          pick() {
-            xcrun simctl list devices available -j | python3 -c '
+          if [ "${{ matrix.device }}" = ipad ]; then FAMILY=iPad; MARKER=13-inch; else FAMILY=iPhone; MARKER="Pro Max"; fi
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           family, marker = sys.argv[1], sys.argv[2]
           devices = json.load(sys.stdin)["devices"]
@@ -39,40 +65,69 @@ jobs:
               found = [d for d in devices[runtime] if d["name"].startswith(family) and marker in d["name"]]
               if found:
                   print(sorted(found, key=lambda d: d["name"])[-1]["udid"]); break
-          ' "$1" "$2"
-          }
-          echo "iphone=$(pick iPhone 'Pro Max')" >> "$GITHUB_OUTPUT"
-          echo "ipad=$(pick iPad '13-inch')" >> "$GITHUB_OUTPUT"
-          cat "$GITHUB_OUTPUT"
-      - name: Take screenshots (iPhone, then iPad)
+          ' "$FAMILY" "$MARKER")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID"
+          xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active \
+            --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+      - name: Take screenshots
+        if: steps.langs.outputs.list != ''
         run: |
           set -o pipefail
-          for UDID in "${{ steps.sim.outputs.iphone }}" "${{ steps.sim.outputs.ipad }}"; do
-            [ -n "$UDID" ] || continue
-            xcrun simctl list devices | grep "$UDID"
-            xcrun simctl boot "$UDID" || true
-            xcrun simctl bootstatus "$UDID"
-            xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active \
-              --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-            TEST_RUNNER_SCREENSHOTS=1 xcodebuild test \
-              -project SweetArrows.xcodeproj -scheme SweetArrows \
-              -destination "id=$UDID" \
-              -only-testing:SweetArrowsUITests/ScreenshotTests \
-              -skipPackagePluginValidation -skipMacroValidation \
-              CODE_SIGNING_ALLOWED=NO | grep -E "error:|Test Case|\*\* TEST" || true
-            xcrun simctl shutdown "$UDID" || true
-          done
-          ls -la ~/appstore-shots
+          TEST_RUNNER_SCREENSHOTS=1 TEST_RUNNER_SCREENSHOT_LANGUAGES="${{ steps.langs.outputs.list }}" xcodebuild test \
+            -project SweetArrows.xcodeproj -scheme SweetArrows \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -only-testing:SweetArrowsUITests/ScreenshotTests \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO | grep -E "error:|Test Case|\*\* TEST" || true
+          ls ~/appstore-shots | wc -l
+      - uses: actions/upload-artifact@v4
+        if: steps.langs.outputs.list != ''
+        with:
+          name: raw-${{ matrix.device }}-${{ strategy.job-index }}
+          path: ~/appstore-shots
+          if-no-files-found: error
+
+  frame:
+    needs: shoot
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          merge-multiple: true
+          path: raw
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fonts and Pillow
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-core libraqm0
+          pip install --quiet pillow fonttools
+          python3 -c "from PIL import features; print('raqm', features.check('raqm'))"
+      - name: Add the headlines
+        run: python3 Tools/AppStore/frame_screenshots.py --raw raw --out framed --preview
+      - name: One folder per language
+        run: python3 Tools/AppStore/package_screenshots.py --framed framed --zip "Sweet Arrows App Store"
       - uses: actions/upload-artifact@v4
         with:
           name: appstore-screenshots
-          path: ~/appstore-shots
-      - name: Commit the screenshots
+          path: Sweet Arrows App Store
+      - name: Commit the contact sheets
         run: |
-          mkdir -p docs/appstore/raw
-          cp ~/appstore-shots/*.png docs/appstore/raw/
+          rm -rf docs/appstore/preview && mkdir -p docs/appstore/preview
+          cp framed/preview/*.jpg docs/appstore/preview/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/appstore/raw
-          git commit -m "App Store screenshots (raw) [skip ci]" || exit 0
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git add docs/appstore/preview
+          git commit -m "App Store screenshot previews [skip ci]" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep 5
+          done

@@ -331,7 +331,8 @@ final class SlideScene: SKScene {
                 ? String(localized: "Combo ×\(min(report.combo, SlideGame.maxComboMultiplier))") : nil
             let center = CGPoint(x: boardFrame.midX, y: boardFrame.midY + cell * 0.5)
             if level >= 3 { effects.sunburst(at: center, level: level, cell: cell) }
-            effects.praise(word, subtitle: combo, level: level, at: center, cell: cell)
+            effects.praise(word, subtitle: combo, level: level, at: center, cell: cell,
+                           maxWidth: min(size.width - 24, boardFrame.width + cell))
         }
         if report.clearedBoard { celebrate() }
     }
