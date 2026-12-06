@@ -14,11 +14,13 @@ Chạm, trượt và nổ kẹo
 
 **Promotietekst** (max. 170)
 ```
-Chạm vào một viên kẹo, xem nó trượt đi và làm nổ hàng 3 viên trở lên. Nhiệm vụ mới mỗi ngày, cấp độ để leo và combo ngọt ngào. Bạn giữ bàn trống được bao lâu?
+Một chạm, một cú trượt, một tiếng NỔ ngọt ngào! Xếp 3 viên kẹo trước khi bàn đầy. Miễn phí, chơi offline và khó lòng dừng lại. Bạn phá được kỷ lục không?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Có một phút rảnh? Vậy là đủ cho thêm một ván nữa!
+
 Chạm vào một viên kẹo và nó trượt theo hướng mũi tên cho đến khi va vào thứ gì đó. Xếp 3 viên kẹo cùng màu trở lên thành hàng và chúng nổ tung thật ngọt. Nghe dễ ư? Kẹo mới liên tục xuất hiện, ngày càng nhanh. Khi bàn đầy, ván chơi kết thúc.
 
 Sweet Arrows là trò chơi giải đố vui nhộn cho những phút nghỉ ngắn hay cả buổi tối. Một ngón tay, ván ngắn, và luôn có một kỷ lục bạn muốn phá.

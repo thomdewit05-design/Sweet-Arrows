@@ -14,11 +14,13 @@ Touche, glisse, éclate !
 
 **Promotietekst** (max. 170)
 ```
-Touche un bonbon, regarde-le glisser et fais éclater des lignes de 3 ou plus. Des missions chaque jour, des niveaux et de jolis combos. Tiendras-tu longtemps ?
+Une touche, une glissade, un POP sucré ! Aligne 3 bonbons avant que le plateau soit plein. Gratuit, jouable hors ligne et difficile à lâcher. Battras-tu ton record ?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Une minute de libre ? Alors tu as le temps pour une partie de plus !
+
 Touche un bonbon et il glisse dans le sens de sa flèche jusqu'à heurter quelque chose. Aligne 3 bonbons ou plus de la même couleur et ils éclatent dans un joli pop. Facile ? De nouveaux bonbons arrivent sans cesse, de plus en plus vite. Quand le plateau est plein, la partie est finie.
 
 Sweet Arrows est un jeu de réflexion joyeux pour une petite pause ou toute une soirée. Un seul doigt, des parties courtes, et toujours ce record que tu veux encore battre.

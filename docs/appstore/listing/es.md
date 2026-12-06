@@ -14,11 +14,13 @@ Toca, desliza y explota dulces
 
 **Promotietekst** (max. 170)
 ```
-Toca un dulce, míralo deslizarse y explota filas de 3 o más. Nuevas misiones cada día, niveles que subir y combos muy dulces. ¿Cuánto aguantarás con el tablero libre?
+¡Un toque, un deslizamiento, un POP dulce! Junta 3 dulces antes de que se llene el tablero. Gratis, sin conexión y muy difícil de soltar. ¿Superarás tu récord?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+¿Tienes un minuto? ¡Entonces tienes tiempo para una partida más!
+
 Toca un dulce y se desliza hacia donde apunta su flecha hasta chocar con algo. Junta 3 o más del mismo color y explotan con un dulce crujido. ¿Parece fácil? No paran de llegar dulces nuevos, cada vez más rápido. Cuando el tablero se llena, se acaba la partida.
 
 Sweet Arrows es un alegre juego de puzles para un descanso rápido o una tarde entera. Un dedo, partidas cortas y siempre ese récord que aún quieres superar.

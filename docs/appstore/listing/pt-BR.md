@@ -14,11 +14,13 @@ Toque, deslize e estoure doces
 
 **Promotietekst** (max. 170)
 ```
-Toque num doce, veja ele deslizar e estoure fileiras de 3 ou mais. Missões todo dia, níveis e combos deliciosos. Por quanto tempo o tabuleiro fica livre?
+Um toque, uma deslizada, um POP docinho! Alinhe 3 doces antes que o tabuleiro encha. Grátis, funciona offline e é difícil de largar. Você bate seu recorde?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Tem um minutinho? Então dá tempo de mais uma partida!
+
 Toque num doce e ele desliza na direção da flecha até bater em alguma coisa. Alinhe 3 ou mais da mesma cor e eles estouram com um pop docinho. Parece fácil? Doces novos não param de chegar, cada vez mais rápido. Quando o tabuleiro enche, a partida acaba.
 
 Sweet Arrows é um jogo de quebra-cabeça alegre para uma pausa rápida ou uma noite inteira. Um dedo, partidas curtas e sempre aquele recorde que você ainda quer bater.

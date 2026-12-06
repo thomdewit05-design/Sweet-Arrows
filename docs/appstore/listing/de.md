@@ -14,11 +14,13 @@ Tippen, gleiten, Süßes knallen
 
 **Promotietekst** (max. 170)
 ```
-Tippe eine Süßigkeit an, sieh sie gleiten und lass Reihen aus 3 oder mehr platzen. Täglich neue Aufgaben, Level und süße Kombos. Wie lange bleibt das Brett frei?
+Ein Tipp, ein Rutsch, ein süßes PLOPP! Bring 3 Süßigkeiten in eine Reihe, bevor das Brett voll ist. Gratis, offline spielbar, macht süchtig. Knackst du deinen Rekord?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Eine Minute Zeit? Dann reicht's für noch eine Runde!
+
 Tippe eine Süßigkeit an und sie gleitet in Pfeilrichtung, bis sie irgendwo anstößt. Bring 3 oder mehr gleichfarbige Süßigkeiten in eine Reihe und sie platzen mit einem süßen Knall. Klingt einfach? Es kommen ständig neue Süßigkeiten dazu, und zwar immer schneller. Ist das Brett voll, ist die Runde vorbei.
 
 Sweet Arrows ist ein fröhliches Puzzlespiel für zwischendurch oder einen ganzen Abend. Ein Finger, kurze Runden und immer dieser eine Rekord, den du noch knacken willst.

@@ -14,11 +14,13 @@ Ketuk, geser, letuskan permen
 
 **Promotietekst** (max. 170)
 ```
-Ketuk permen, lihat ia meluncur, dan letuskan barisan 3 atau lebih. Misi baru tiap hari, level, dan kombo manis. Berapa lama papan bisa tetap kosong?
+Satu ketukan, satu luncuran, satu POP manis! Jajarkan 3 permen sebelum papan penuh. Gratis, bisa offline, dan bikin nagih. Bisakah kamu pecahkan rekormu?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Punya waktu semenit? Berarti cukup untuk satu permainan lagi!
+
 Ketuk sebuah permen dan ia meluncur ke arah panahnya sampai menabrak sesuatu. Jajarkan 3 permen atau lebih yang warnanya sama dan mereka meletus dengan bunyi manis. Kedengarannya mudah? Permen baru terus berdatangan, makin lama makin cepat. Saat papan penuh, permainan selesai.
 
 Sweet Arrows adalah game puzzle ceria untuk rehat sejenak atau sepanjang malam. Satu jari, permainan singkat, dan selalu ada satu rekor yang ingin kamu pecahkan.

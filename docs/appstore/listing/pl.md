@@ -14,11 +14,13 @@ Stukaj, przesuwaj, rozbijaj
 
 **Promotietekst** (max. 170)
 ```
-Stuknij cukierek, patrz, jak sunie, i rozbijaj rzędy z 3 lub więcej. Codziennie nowe zadania, poziomy do zdobycia i słodkie kombosy. Jak długo utrzymasz pustą planszę?
+Jedno stuknięcie, jeden poślizg, jedno słodkie PYK! Ułóż 3 cukierki, zanim plansza się zapełni. Za darmo, działa offline i wciąga. Pobijesz swój rekord?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Masz minutę? To masz czas na jeszcze jedną grę!
+
 Stuknij cukierek, a przesunie się w stronę strzałki, aż na coś trafi. Ułóż 3 lub więcej cukierków w jednym kolorze, a pękną ze słodkim chrupnięciem. Brzmi prosto? Nowe cukierki pojawiają się bez przerwy, coraz szybciej. Gdy plansza się zapełni, gra się kończy.
 
 Sweet Arrows to wesoła gra logiczna na krótką przerwę albo cały wieczór. Jeden palec, krótkie partie i zawsze ten jeden rekord, który chcesz jeszcze pobić.

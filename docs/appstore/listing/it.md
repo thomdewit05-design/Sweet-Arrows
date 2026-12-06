@@ -14,11 +14,13 @@ Tocca, scivola e fai scoppiare
 
 **Promotietekst** (max. 170)
 ```
-Tocca una caramella, guardala scivolare e fai scoppiare file di 3 o più. Missioni ogni giorno, livelli e combo dolcissime. Quanto resisti con il tabellone libero?
+Un tocco, una scivolata, un dolce POP! Allinea 3 caramelle prima che il tabellone si riempia. Gratis, anche offline e difficile da mollare. Batterai il tuo record?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Hai un minuto? Allora hai tempo per un'altra partita!
+
 Tocca una caramella e scivola nella direzione della sua freccia finché non urta qualcosa. Allinea 3 o più caramelle dello stesso colore e scoppiano con un dolce pop. Sembra facile? Arrivano sempre nuove caramelle, sempre più veloci. Quando il tabellone è pieno, la partita è finita.
 
 Sweet Arrows è un allegro gioco rompicapo per una pausa veloce o una serata intera. Un dito, partite brevi e sempre quel record che vuoi ancora battere.

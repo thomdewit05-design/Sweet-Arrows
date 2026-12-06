@@ -14,11 +14,13 @@ Tik, glijd en plop de snoepjes
 
 **Promotietekst** (max. 170)
 ```
-Tik een snoepje, zie het glijden en laat rijen van 3 of meer ploppen. Elke dag nieuwe opdrachten, levels om te halen en zoete combo's. Hoe lang houd jij het bord leeg?
+Eén tik, één glijder, één zoete PLOP! Zet 3 snoepjes op een rij voor het bord vol is. Gratis, ook offline en moeilijk weg te leggen. Verbreek jij je record?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Heb je een minuutje? Dan heb je tijd voor nog één potje!
+
 Tik op een snoepje en het glijdt in de richting van zijn pijl tot het ergens tegenaan botst. Zet 3 of meer snoepjes van dezelfde kleur op een rij en ze ploppen met een zoete knal. Klinkt makkelijk? Er komen steeds nieuwe snoepjes bij, en steeds sneller. Is het bord vol, dan is het potje voorbij.
 
 Sweet Arrows is een vrolijke puzzelgame voor even tussendoor of een hele avond. Eén vinger, korte potjes, en elke keer net dat ene record dat je nog wilt verbreken.

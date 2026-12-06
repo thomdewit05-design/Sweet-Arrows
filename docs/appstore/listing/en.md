@@ -14,11 +14,13 @@ Tap, slide & pop the sweets
 
 **Promotietekst** (max. 170)
 ```
-Tap a candy, watch it slide and pop lines of 3 or more. New missions every day, levels to climb and sweet combos. How long can you keep the board clear?
+One tap, one slide, one sweet POP! Line up 3 candies before the board fills up. Free, playable offline and seriously hard to put down. Can you beat your record?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Got a minute? Then you've got time for one more run!
+
 Tap a candy and it slides the way its arrow points until it bumps into something. Line up 3 or more of the same color and they pop with a sweet crunch. Sounds easy? New candies keep arriving, faster and faster. When the board is full, the run is over.
 
 Sweet Arrows is a cheerful puzzle game for a quick break or a whole evening. One finger, short runs, and always that one record you still want to beat.

@@ -14,11 +14,13 @@ Dokun, kaydır, patlat
 
 **Promotietekst** (max. 170)
 ```
-Bir şekere dokun, kaymasını izle ve 3 ya da daha fazla şekeri patlat. Her gün yeni görevler, atlanacak seviyeler ve tatlı kombolar. Tahtayı ne kadar boş tutabilirsin?
+Bir dokunuş, bir kayış, tatlı bir PATLAMA! Tahta dolmadan 3 şekeri yan yana getir. Ücretsiz, internetsiz oynanır ve bırakması zor. Rekorunu kırabilir misin?
 ```
 
 **Beschrijving** (max. 4000)
 ```
+Bir dakikan mı var? O zaman bir oyun daha oynayacak vaktin var!
+
 Bir şekere dokun, bir şeye çarpana kadar okunun gösterdiği yöne kaysın. Aynı renkten 3 ya da daha fazla şekeri yan yana getir, tatlı bir patlamayla yok olsunlar. Kolay mı görünüyor? Yeni şekerler durmadan, giderek daha hızlı geliyor. Tahta dolunca oyun biter.
 
 Sweet Arrows, kısa bir mola ya da koca bir akşam için neşeli bir bulmaca oyunu. Tek parmak, kısa oyunlar ve hep kırmak istediğin o rekor.
