@@ -183,13 +183,15 @@ struct EndlessView: View {
             try? await Task.sleep(for: .seconds(1))
             syncFlash = true
             var log = "\(Date().timeIntervalSince1970) sync 0 0\n"
-            try? await Task.sleep(for: .seconds(0.5))
+            try? await Task.sleep(for: .seconds(1))
             syncFlash = false
             try? await Task.sleep(for: .seconds(0.7))
             while let current = session {
                 if current.isOver {
-                    // Board full: show the result a moment, then a new run (no ads in the demo).
-                    try? await Task.sleep(for: .seconds(3))
+                    // Board full: no thanks to the continue offer, show the result a moment, then a new run.
+                    try? await Task.sleep(for: .seconds(1.5))
+                    if offerRevive { finishRun() }
+                    try? await Task.sleep(for: .seconds(2.5))
                     guard showResult else { continue }
                     showResult = false
                     outcome = nil

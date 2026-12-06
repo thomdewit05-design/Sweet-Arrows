@@ -93,6 +93,8 @@ def load_take(folder):
     sync_log = next((float(p[0]) for p in lines if p[1] == "sync"), None)
     print(f"{folder}: {len(lines)} log lines, sync line: {sync_log is not None}")
     sync_video = sync_time(video) if sync_log else None
+    if sync_log is not None:
+        print(f"sync line {sync_log - start:.2f} s after the recorder said it started")
     if sync_log is not None and sync_video is not None:
         shift = sync_video - sync_log
         print(f"{folder}: sync frame at {sync_video:.2f} s")
