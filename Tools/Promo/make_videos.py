@@ -3,8 +3,11 @@
 
 Input (from the preview-video workflow), per device folder <raw>/<iphone|ipad>/:
   raw.mov        simulator screen recording (no sound)
-  start.txt      Unix time at which the recording started
-  autoplay.log   one line per tap of the demo player: "<unix time> <slide|turn|none> <combo> <celebration>"
+  start.txt      Unix time at which the recording started (fallback when there is no sync frame)
+  autoplay.log   "<unix time> sync 0 0" when the app showed its magenta sync frame, then one line per tap of
+                 the demo player: "<unix time> <slide|turn|none> <combo> <celebration>"
+
+The App Store preview joins the biggest pops of the recording (each with a short run-up) into 28 seconds.
 
 Output in <out>:
   App Store preview/iPhone 6.1-6.9 inch (886x1920).mp4   28 s, 30 fps, H.264 + AAC stereo
@@ -67,36 +70,66 @@ def read_wav(path):
     return data
 
 
+def sync_time(video):
+    """Time of the magenta sync frame the demo shows before its first tap, in seconds into the video."""
+    w, h = 16, 32
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-t", "120", "-i", video, "-vf", f"fps=30,scale={w}:{h}",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
+    frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, h, w, 3).astype(np.float32).mean(axis=(1, 2))
+    for index, (r, g, b) in enumerate(frames):
+        if r > 200 and g < 70 and b > 200:
+            return index / 30
+    return None
+
+
 def load_take(folder):
+    """The recording and its taps as (seconds into the video, kind, combo, celebration), plus the first usable second."""
+    video = os.path.join(folder, "raw.mov")
     start = float(open(os.path.join(folder, "start.txt")).read().strip())
-    events = []
-    for line in open(os.path.join(folder, "autoplay.log")):
-        parts = line.split()
-        if len(parts) == 4:
-            events.append((float(parts[0]) - start, parts[1], int(parts[2]), int(parts[3])))
-    return os.path.join(folder, "raw.mov"), events
+    lines = [line.split() for line in open(os.path.join(folder, "autoplay.log")) if len(line.split()) == 4]
+    sync_log = next((float(p[0]) for p in lines if p[1] == "sync"), None)
+    sync_video = sync_time(video) if sync_log else None
+    if sync_log is not None and sync_video is not None:
+        shift = sync_video - sync_log
+        print(f"{folder}: sync frame at {sync_video:.2f} s")
+    else:
+        shift = -start
+        print(f"{folder}: no sync frame, using the recording start time")
+    events = [(float(p[0]) + shift, p[1], int(p[2]), int(p[3])) for p in lines if p[1] != "sync"]
+    first = (sync_video + 0.4) if sync_video is not None else 0.0
+    return video, events, first
 
 
-def best_window(events, length):
-    """Start time of the stretch with the most (and biggest) pops, beginning just before a tap."""
-    if not events:
-        return 0.0
-    weights = [(t, (2 + 3 * celebration) if combo > 0 else 0) for t, _, combo, celebration in events]
-    best, best_start = -1, max(events[0][0] - 0.6, 0)
-    for t, _ in weights:
-        start = max(t - 0.6, 0)
-        score = sum(w for s, w in weights if start <= s <= start + length - 1.5)
-        if score > best:
-            best, best_start = score, start
-    return best_start
+def highlight_segments(events, first, total, before=2.0, after=3.2):
+    """The biggest pops, each with a little run-up, as (start, end) pieces that together last `total` seconds."""
+    pops = sorted((e for e in events if e[2] > 0), key=lambda e: (-e[3], -e[2], e[0]))
+    chosen = []
+    for t, _, _, _ in pops:
+        piece = (max(t - before, first), t + after)
+        if all(piece[1] <= a or piece[0] >= b for a, b in chosen):
+            chosen.append(piece)
+        if sum(b - a for a, b in chosen) >= total:
+            break
+    chosen.sort()
+    length = sum(b - a for a, b in chosen)
+    if not chosen:
+        start = max(events[0][0] - 0.6, first) if events else first
+        return [(start, start + total)]
+    if length > total:
+        a, b = chosen[-1]
+        chosen[-1] = (a, b - (length - total))
+    else:
+        a, b = chosen[-1]
+        chosen[-1] = (a, b + (total - length))
+    return chosen
 
 
-def pop_moments(events, count, length):
+def pop_moments(events, count, length, first=0.0):
     """The biggest pops, at least a clip apart, as clip start times."""
     pops = sorted((e for e in events if e[2] > 0), key=lambda e: (-e[3], -e[2], e[0]))
     chosen = []
     for t, _, _, _ in pops:
-        start = max(t - 3.0, 0)
+        start = max(t - 3.0, first)
         if all(abs(start - other) >= length for other in chosen):
             chosen.append(start)
         if len(chosen) == count:
@@ -105,39 +138,45 @@ def pop_moments(events, count, length):
     for t, _, _, _ in pops:
         if len(chosen) == count:
             break
-        start = max(t - 3.0, 0)
+        start = max(t - 3.0, first)
         if all(abs(start - other) >= 2 for other in chosen):
             chosen.append(start)
     return sorted(chosen)
 
 
-def soundtrack(events, start, length, path):
-    """Music plus the game's sounds at the logged taps, written as a stereo WAV."""
-    total = int(length * RATE)
-    music = read_wav(MUSIC)
-    track = np.resize(music, total) * 0.35
+def soundtrack(events, segments, path):
+    """Music plus the game's sounds at the logged taps, for the given (start, end) pieces of the recording,
+    written as one stereo WAV."""
     sounds = {}
 
-    def add(name, at, gain):
-        sounds.setdefault(name, read_wav(os.path.join(SOUNDS, f"{name}.wav")))
-        sound = sounds[name] * gain
-        begin = int((at - start) * RATE)
-        if begin >= total or begin + len(sound) <= 0:
-            return
-        clip = sound[max(-begin, 0):total - begin]
-        track[max(begin, 0):max(begin, 0) + len(clip)] += clip
+    def piece(start, end):
+        total = int((end - start) * RATE)
+        track = np.zeros(total, dtype=np.float32)
 
-    for t, kind, combo, celebration in events:
-        if kind == "slide":
-            add("squish", t, 0.7)
-        elif kind == "turn":
-            add("tap", t, 0.6)
-        if combo > 0:
-            # The pop lands when the candy stops sliding, a moment after the tap.
-            add("pop", t + 0.15, 0.9)
-            add(f"combo{min(combo, 8)}", t + 0.15, 0.8)
-            if celebration >= 3:
-                add("star", t + 0.3, 0.6)
+        def add(name, at, gain):
+            sounds.setdefault(name, read_wav(os.path.join(SOUNDS, f"{name}.wav")))
+            sound = sounds[name] * gain
+            begin = int((at - start) * RATE)
+            if begin >= total or begin + len(sound) <= 0:
+                return
+            clip = sound[max(-begin, 0):total - begin]
+            track[max(begin, 0):max(begin, 0) + len(clip)] += clip
+
+        for t, kind, combo, celebration in events:
+            if kind == "slide":
+                add("squish", t, 0.7)
+            elif kind == "turn":
+                add("tap", t, 0.6)
+            if combo > 0:
+                # The pop lands when the candy stops sliding, a moment after the tap.
+                add("pop", t + 0.15, 0.9)
+                add(f"combo{min(combo, 8)}", t + 0.15, 0.8)
+                if celebration >= 3:
+                    add("star", t + 0.3, 0.6)
+        return track
+
+    effects = np.concatenate([piece(a, b) for a, b in segments])
+    track = effects + np.resize(read_wav(MUSIC), len(effects)) * 0.35
     fade = int(0.8 * RATE)
     track[-fade:] *= np.linspace(1, 0, fade)
     track = np.clip(track, -1, 1)
@@ -149,20 +188,29 @@ def soundtrack(events, start, length, path):
         w.writeframes(stereo.tobytes())
 
 
+def video_filter(segments, scale):
+    """ffmpeg filter that cuts the pieces out of input 0 and joins them, then scales: output [v]."""
+    parts = [f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS,fps=30[s{i}]"
+             for i, (a, b) in enumerate(segments)]
+    joined = "".join(f"[s{i}]" for i in range(len(segments)))
+    return ";".join(parts) + f";{joined}concat=n={len(segments)}:v=1:a=0,{scale}[v]"
+
+
 def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
-def preview_video(raw, events, width, height, out_path, temp):
-    start = best_window(events, PREVIEW_SECONDS)
+def preview_video(raw, events, first, width, height, out_path, temp):
+    segments = highlight_segments(events, first, PREVIEW_SECONDS)
     audio = os.path.join(temp, f"preview-{width}.wav")
-    soundtrack(events, start, PREVIEW_SECONDS, audio)
-    ffmpeg("-ss", f"{start:.2f}", "-t", f"{PREVIEW_SECONDS}", "-i", raw, "-i", audio,
-           "-vf", f"fps=30,scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
-                  "setsar=1,format=yuv420p",
-           "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0",
+    soundtrack(events, segments, audio)
+    scale = (f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
+             "setsar=1,format=yuv420p")
+    ffmpeg("-i", raw, "-i", audio, "-filter_complex", video_filter(segments, scale),
+           "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0",
            "-b:v", "10M", "-maxrate", "12M", "-bufsize", "20M", "-c:a", "aac", "-b:a", "256k", "-ar", "44100",
            "-ac", "2", "-t", f"{PREVIEW_SECONDS}", "-movflags", "+faststart", out_path)
+    return segments
 
 
 def wrap(draw, text, font, width):
@@ -233,7 +281,7 @@ def clip_overlay(hook, footer, path):
 
 def short_clip(raw, events, start, length, overlay, out_path, temp):
     audio = os.path.join(temp, f"clip-{start:.1f}.wav")
-    soundtrack(events, start, length, audio)
+    soundtrack(events, [(start, start + length)], audio)
     x, y, w, h = SCREEN
     ffmpeg("-loop", "1", "-i", overlay, "-ss", f"{start:.2f}", "-t", f"{length}", "-i", raw, "-i", audio,
            "-filter_complex",
@@ -265,19 +313,21 @@ def main():
             folder = os.path.join(args.raw, device)
             if not os.path.exists(os.path.join(folder, "raw.mov")):
                 continue
-            raw, events = load_take(folder)
+            raw, events, first = load_take(folder)
             path = os.path.join(store, name)
-            preview_video(raw, events, width, height, path, temp)
-            print(f"{name}: {len(events)} taps, {sum(1 for e in events if e[2] > 0)} pops")
+            segments = preview_video(raw, events, first, width, height, path, temp)
+            pops = sum(1 for e in events if e[2] > 0)
+            shown = sum(1 for e in events if e[2] > 0 and any(a <= e[0] <= b for a, b in segments))
+            print(f"{name}: {len(events)} taps, {pops} pops, {shown} in the video ({len(segments)} pieces)")
             if args.preview:
                 for at in (1, 10, 20):
                     still(path, at, os.path.join(stills, f"{device}-preview-{at:02d}s.jpg"))
 
         iphone = os.path.join(args.raw, "iphone")
         if os.path.exists(os.path.join(iphone, "raw.mov")):
-            raw, events = load_take(iphone)
+            raw, events, first = load_take(iphone)
             length = 9.0
-            starts = pop_moments(events, len(CLIPS), length)
+            starts = pop_moments(events, len(CLIPS), length, first)
             captions = []
             for lang, (language, footer) in LANGUAGES.items():
                 folder = os.path.join(social, language)

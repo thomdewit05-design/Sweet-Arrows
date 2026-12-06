@@ -16,6 +16,8 @@ struct EndlessView: View {
     /// What the finished run earned (shown on the result card).
     @State private var outcome: RunOutcome?
     @State private var stageBanner: Int?
+    /// Preview video only: one magenta frame the video tools use to line the tap log up with the recording.
+    @State private var syncFlash = false
     /// The hammer waits for the player to pick a candy.
     @State private var choosingCandy = false
 
@@ -95,6 +97,9 @@ struct EndlessView: View {
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                 }
             }
+            if syncFlash {
+                Color(red: 1, green: 0, blue: 1).ignoresSafeArea()
+            }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.75), value: showResult)
         .animation(.spring(response: 0.35, dampingFraction: 0.75), value: offerRevive)
@@ -168,15 +173,30 @@ struct EndlessView: View {
         }
     }
 
-    /// Preview video: the game plays itself, quick setup taps and a pause after every pop. Each tap is
-    /// logged with its time so the video tools can cut the best part and lay the sounds under it.
+    /// Preview video: the game plays itself, quick setup taps and a pause after every pop, and starts a new
+    /// run when the board is full. Each tap is logged with its time (after one magenta sync frame) so the
+    /// video tools can cut the best moments and lay the sounds under them.
     private func autoplay() {
         session?.start()
         Task { @MainActor in
             let url = URL.documentsDirectory.appending(path: "autoplay.log")
-            var log = ""
             try? await Task.sleep(for: .seconds(1))
-            while let current = session, !current.isOver {
+            syncFlash = true
+            var log = "\(Date().timeIntervalSince1970) sync 0 0\n"
+            try? await Task.sleep(for: .seconds(0.3))
+            syncFlash = false
+            try? await Task.sleep(for: .seconds(0.7))
+            while let current = session {
+                if current.isOver {
+                    // Board full: show the result a moment, then a new run (no ads in the demo).
+                    try? await Task.sleep(for: .seconds(3))
+                    guard showResult else { continue }
+                    showResult = false
+                    outcome = nil
+                    current.restart()
+                    try? await Task.sleep(for: .seconds(1))
+                    continue
+                }
                 guard let id = await current.autoplayMove(), let board = scene, !current.isOver else {
                     try? await Task.sleep(for: .seconds(0.4))
                     continue

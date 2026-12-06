@@ -22,8 +22,8 @@ final class PreviewVideoTests: XCTestCase {
         sleep(2)
         play.tap()
         XCTAssertTrue(app.descendants(matching: .any)["score"].waitForExistence(timeout: 10))
-        // Long enough to pick the best 28 seconds from.
-        sleep(90)
+        // Four minutes of play: the video tools cut the best moments from it.
+        sleep(240)
         app.terminate()
     }
 }
