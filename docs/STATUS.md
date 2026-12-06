@@ -167,6 +167,28 @@ afbeelding in `SweetArrows/Resources/Assets.xcassets` met precies deze namen; de
 
 De witte pijl wordt altijd door de app over het snoepje heen getekend; teken die dus niet in de afbeelding.
 
+## Live in de App Store (december 2026)
+
+Versie 1.0 (build 23) staat in de App Store. AdMob: GDPR-bericht gepubliceerd, `app-ads.txt` staat in de
+hoofdmap (`thomdewit05-design.github.io`), app gekoppeld aan de App Store.
+
+Versie 1.0.1 (in de maak), stap 1 van het verbeterplan:
+- Banner probeert opnieuw als Google geen advertentie heeft (30 s, 60 s, daarna elke 2 minuten).
+  Op het hoofdscherm en in de winkel neemt de strook pas ruimte in als er een advertentie is; in het spel
+  blijft de ruimte gereserveerd, zodat het bord niet verspringt.
+- Gouden munten in winkel en cadeau, en het supportadres in Instellingen → Contact (stonden al in `main`).
+- **iPad** (verzoek eigenaar): `TARGETED_DEVICE_FAMILY` 1,2, staand en volledig scherm (`UIRequiresFullScreen`).
+  Op een iPad worden de vakjes groter (maximaal een tiende van de schermbreedte in plaats van 64 pt), en
+  blijven menu's, winkel en spelknoppen in een kolom van maximaal 600–640 pt (`readableWidth()`).
+  De screenshot-workflow maakt nu ook iPad-shots (13 inch); `frame_screenshots.py` zet ze in `docs/appstore/<taal>-ipad/` (2064 × 2752).
+
+Let op: een merge via de GitHub-API start geen push-workflows op `main` (CI, Website). Na een merge die
+`docs/site` raakt de workflow "Website" met de hand starten (`workflow_dispatch`).
+
+Volgende stappen: Crashlytics controleren (secret `GOOGLE_SERVICE_INFO`), daarna de extra's uit
+PR #9–#12 één voor één terug (tutorial, pauze, beoordelingsvraag, geluksrad en herinnering, spelmodi, widget),
+elk met een eigen TestFlight-test.
+
 ## Terug naar build 13 (14 november 2026)
 Builds 16 t/m 19 crashten bij het opstarten op de iPhone van de eigenaar. In de simulator gebeurde dat niet,
 ook niet met de echte advertentie-ID's of bovenop de opgeslagen gegevens van build 13. Er is geen crashrapport

@@ -36,6 +36,7 @@ struct ShopView: View {
                 }
             }
             .padding()
+            .readableWidth(640)
         }
         .background(CandySkyBackground(colors: [Color(hex: 0xBDEBFF), Color(hex: 0xE4D9FF), Color(hex: 0xFFD6E6)]))
         .safeAreaInset(edge: .bottom) {

@@ -1,6 +1,6 @@
 name: App Store screenshots
 
-# Makes the App Store screenshots (Dutch and English) on the largest iPhone simulator from the demo
+# Makes the App Store screenshots (Dutch and English) on the largest iPhone and iPad simulators from the demo
 # account, and commits the raw PNGs to docs/appstore/raw on the branch it ran on.
 # Tools/AppStore/frame_screenshots.py then adds the headlines.
 on:
@@ -26,33 +26,42 @@ jobs:
         run: brew install xcodegen
       - name: Generate project
         run: xcodegen generate
-      - name: Pick the largest iPhone
+      - name: Pick the largest iPhone and iPad
         id: sim
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          pick() {
+            xcrun simctl list devices available -j | python3 -c '
           import json, sys
+          family, marker = sys.argv[1], sys.argv[2]
           devices = json.load(sys.stdin)["devices"]
           ios = sorted((k for k in devices if "iOS" in k), key=lambda k: [int(p) for p in k.split("iOS-")[-1].split("-")])
           for runtime in reversed(ios):
-              phones = [d for d in devices[runtime] if d["name"].startswith("iPhone") and "Pro Max" in d["name"]]
-              if phones:
-                  print(sorted(phones, key=lambda d: d["name"])[-1]["udid"]); break
-          ')
-          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          xcrun simctl list devices | grep "$UDID"
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID"
-          xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active \
-            --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-      - name: Take screenshots
+              found = [d for d in devices[runtime] if d["name"].startswith(family) and marker in d["name"]]
+              if found:
+                  print(sorted(found, key=lambda d: d["name"])[-1]["udid"]); break
+          ' "$1" "$2"
+          }
+          echo "iphone=$(pick iPhone 'Pro Max')" >> "$GITHUB_OUTPUT"
+          echo "ipad=$(pick iPad '13-inch')" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+      - name: Take screenshots (iPhone, then iPad)
         run: |
           set -o pipefail
-          TEST_RUNNER_SCREENSHOTS=1 xcodebuild test \
-            -project SweetArrows.xcodeproj -scheme SweetArrows \
-            -destination "id=${{ steps.sim.outputs.udid }}" \
-            -only-testing:SweetArrowsUITests/ScreenshotTests \
-            -skipPackagePluginValidation -skipMacroValidation \
-            CODE_SIGNING_ALLOWED=NO | grep -E "error:|Test Case|\*\* TEST" || true
+          for UDID in "${{ steps.sim.outputs.iphone }}" "${{ steps.sim.outputs.ipad }}"; do
+            [ -n "$UDID" ] || continue
+            xcrun simctl list devices | grep "$UDID"
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID"
+            xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active \
+              --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+            TEST_RUNNER_SCREENSHOTS=1 xcodebuild test \
+              -project SweetArrows.xcodeproj -scheme SweetArrows \
+              -destination "id=$UDID" \
+              -only-testing:SweetArrowsUITests/ScreenshotTests \
+              -skipPackagePluginValidation -skipMacroValidation \
+              CODE_SIGNING_ALLOWED=NO | grep -E "error:|Test Case|\*\* TEST" || true
+            xcrun simctl shutdown "$UDID" || true
+          done
           ls -la ~/appstore-shots
       - uses: actions/upload-artifact@v4
         with:

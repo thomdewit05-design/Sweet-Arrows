@@ -77,12 +77,13 @@ struct EndlessView: View {
                     .accessibilityIdentifier("boosterBar")
                     if showsBanner {
                         // Owner's choice: a banner under the board, kept clear of the booster buttons.
-                        BannerAdView(adUnitID: model.ads.bannerAdUnitID)
+                        BannerAdView(adUnitID: model.ads.bannerAdUnitID, keepsRoom: true)
                             .padding(.top, 8)
                             .padding(.horizontal, -16)
                     }
                 }
                 .padding(.horizontal)
+                .readableWidth(640)
                 if offerRevive {
                     ReviveCard(score: session.score, onRevive: revive, onDecline: finishRun)
                         .transition(.scale(scale: 0.85).combined(with: .opacity))

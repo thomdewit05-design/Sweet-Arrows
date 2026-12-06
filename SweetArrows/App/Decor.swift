@@ -77,4 +77,9 @@ struct CandyCard: ViewModifier {
 
 extension View {
     func candyCard(padding: CGFloat = 14) -> some View { modifier(CandyCard(padding: padding)) }
+
+    /// Keeps a column of cards and buttons phone-sized and centred on a wide screen (iPad).
+    func readableWidth(_ width: CGFloat = 600) -> some View {
+        frame(maxWidth: width).frame(maxWidth: .infinity)
+    }
 }

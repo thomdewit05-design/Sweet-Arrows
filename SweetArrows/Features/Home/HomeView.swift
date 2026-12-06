@@ -20,6 +20,7 @@ struct HomeView: View {
                 content(.tiny)
             }
             .padding(.horizontal)
+            .readableWidth()
         }
         .safeAreaInset(edge: .bottom) {
             if model.showsBanner {
