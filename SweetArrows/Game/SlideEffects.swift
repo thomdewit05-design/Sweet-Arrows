@@ -8,6 +8,9 @@ import UIKit
 final class SlideEffects: SKNode {
     private var frameNode: SKShapeNode?
     private let reduceMotion = UIAccessibility.isReduceMotionEnabled
+    /// Praise letters pop one after another, except with Reduce Motion and in the screenshot demo
+    /// (there the whole word has to be on screen in the captured frame).
+    private let staggersLetters = !UIAccessibility.isReduceMotionEnabled && !Demo.isOn
 
     override init() {
         super.init()
@@ -147,7 +150,7 @@ final class SlideEffects: SKNode {
             let pop = SKAction.scale(to: 1.25, duration: 0.1)
             pop.timingMode = .easeOut
             node.run(.sequence([
-                .wait(forDuration: reduceMotion ? 0 : Double(index) * 0.035),
+                .wait(forDuration: staggersLetters ? Double(index) * 0.035 : 0),
                 pop,
                 .scale(to: 1, duration: 0.08),
                 // a little marquee hop, one letter after another
