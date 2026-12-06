@@ -84,6 +84,10 @@ puzzel,snoep,match 3,drie op een rij,pijlen,glijden,casual,denkspel,combo,brein,
 ```
 De eerste versie van Sweet Arrows! Veel plezier met ploppen.
 ```
+Versie 1.0.1:
+```
+Kleine verbeteringen: munten zie je nu goed in de winkel en bij het dagelijkse cadeau, en de app laadt advertenties betrouwbaarder.
+```
 
 ---
 
@@ -141,6 +145,10 @@ puzzle,candy,match 3,three in a row,arrows,slide,casual,brain,combo,logic,offlin
 **What's New**
 ```
 The very first version of Sweet Arrows! Have fun popping.
+```
+Version 1.0.1:
+```
+Small improvements: coins now show properly in the shop and the daily gift, and the app loads ads more reliably.
 ```
 
 ---

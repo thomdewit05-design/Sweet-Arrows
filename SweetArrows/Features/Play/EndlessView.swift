@@ -77,7 +77,7 @@ struct EndlessView: View {
                     .accessibilityIdentifier("boosterBar")
                     if showsBanner {
                         // Owner's choice: a banner under the board, kept clear of the booster buttons.
-                        BannerAdView(adUnitID: model.ads.bannerAdUnitID)
+                        BannerAdView(adUnitID: model.ads.bannerAdUnitID, keepsRoom: true)
                             .padding(.top, 8)
                             .padding(.horizontal, -16)
                     }
