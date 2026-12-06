@@ -21,6 +21,7 @@ struct HomeView: View {
             }
             .padding(.horizontal)
             .readableWidth()
+            .padScaled()
         }
         .safeAreaInset(edge: .bottom) {
             if model.showsBanner {

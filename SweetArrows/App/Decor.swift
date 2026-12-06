@@ -82,4 +82,25 @@ extension View {
     func readableWidth(_ width: CGFloat = 600) -> some View {
         frame(maxWidth: width).frame(maxWidth: .infinity)
     }
+
+    /// On an iPad, lays the screen out at phone size and scales it up, so text and buttons
+    /// fill the screen instead of floating small in the middle. No change on a phone.
+    func padScaled() -> some View { modifier(PadScale()) }
+}
+
+struct PadScale: ViewModifier {
+    /// 1 on phones; up to 1.5 on the biggest iPads.
+    static func scale(forWidth width: CGFloat) -> CGFloat {
+        min(max(width / 560, 1), 1.5)
+    }
+
+    func body(content: Content) -> some View {
+        GeometryReader { proxy in
+            let scale = Self.scale(forWidth: proxy.size.width)
+            content
+                .frame(width: proxy.size.width / scale, height: proxy.size.height / scale)
+                .scaleEffect(scale)
+                .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+    }
 }
