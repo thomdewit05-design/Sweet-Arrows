@@ -183,7 +183,7 @@ struct EndlessView: View {
             try? await Task.sleep(for: .seconds(1))
             syncFlash = true
             var log = "\(Date().timeIntervalSince1970) sync 0 0\n"
-            try? await Task.sleep(for: .seconds(0.3))
+            try? await Task.sleep(for: .seconds(0.5))
             syncFlash = false
             try? await Task.sleep(for: .seconds(0.7))
             while let current = session {

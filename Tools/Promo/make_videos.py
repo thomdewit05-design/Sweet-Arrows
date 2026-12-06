@@ -73,11 +73,14 @@ def read_wav(path):
 def sync_time(video):
     """Time of the magenta sync frame the demo shows before its first tap, in seconds into the video."""
     w, h = 16, 32
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-t", "120", "-i", video, "-vf", f"fps=30,scale={w}:{h}",
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", video, "-vf", f"fps=30,scale={w}:{h}",
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
     frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, h, w, 3).astype(np.float32).mean(axis=(1, 2))
+    magenta = frames[:, 0] + frames[:, 2] - 2 * frames[:, 1]
+    best = int(np.argmax(magenta))
+    print(f"most magenta frame: {best / 30:.2f} s, color {frames[best].round().tolist()}")
     for index, (r, g, b) in enumerate(frames):
-        if r > 200 and g < 70 and b > 200:
+        if r > 180 and g < 90 and b > 180:
             return index / 30
     return None
 
@@ -88,6 +91,7 @@ def load_take(folder):
     start = float(open(os.path.join(folder, "start.txt")).read().strip())
     lines = [line.split() for line in open(os.path.join(folder, "autoplay.log")) if len(line.split()) == 4]
     sync_log = next((float(p[0]) for p in lines if p[1] == "sync"), None)
+    print(f"{folder}: {len(lines)} log lines, sync line: {sync_log is not None}")
     sync_video = sync_time(video) if sync_log else None
     if sync_log is not None and sync_video is not None:
         shift = sync_video - sync_log
@@ -96,7 +100,7 @@ def load_take(folder):
         shift = -start
         print(f"{folder}: no sync frame, using the recording start time")
     events = [(float(p[0]) + shift, p[1], int(p[2]), int(p[3])) for p in lines if p[1] != "sync"]
-    first = (sync_video + 0.4) if sync_video is not None else 0.0
+    first = (sync_video + 0.6) if sync_video is not None else 0.0
     return video, events, first
 
 
