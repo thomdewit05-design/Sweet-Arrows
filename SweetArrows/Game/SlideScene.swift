@@ -264,11 +264,13 @@ final class SlideScene: SKScene {
         handleTap(on: piece.id)
     }
 
-    /// Public so UI tests can drive the board.
-    func handleTap(on id: Int) {
+    /// Public so UI tests and the demo player can drive the board.
+    @discardableResult
+    func handleTap(on id: Int) -> SlideGame.Report {
         let report = session.tap(id)
         animate(report)
         updateTutorialHand()
+        return report
     }
 
     // MARK: Animation

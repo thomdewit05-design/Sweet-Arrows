@@ -1,4 +1,5 @@
 import SpriteKit
+import StoreKit
 import SwiftUI
 import SweetArrowsCore
 
@@ -7,6 +8,7 @@ import SweetArrowsCore
 struct EndlessView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @State private var session: SlideSession?
     @State private var scene: SlideScene?
     @State private var showResult = false
@@ -14,6 +16,8 @@ struct EndlessView: View {
     /// What the finished run earned (shown on the result card).
     @State private var outcome: RunOutcome?
     @State private var stageBanner: Int?
+    /// Preview video only: one magenta frame the video tools use to line the tap log up with the recording.
+    @State private var syncFlash = false
     /// The hammer waits for the player to pick a candy.
     @State private var choosingCandy = false
 
@@ -93,6 +97,9 @@ struct EndlessView: View {
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                 }
             }
+            if syncFlash {
+                Color(red: 1, green: 0, blue: 1).ignoresSafeArea()
+            }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.75), value: showResult)
         .animation(.spring(response: 0.35, dampingFraction: 0.75), value: offerRevive)
@@ -114,7 +121,7 @@ struct EndlessView: View {
     private func load() {
         let progress = model.save.progress
         let newSession = Demo.isOn ? SlideSession(game: SlideGame.showcase()) : SlideSession()
-        if Demo.isOn { newSession.hold("demo") }  // a still board with the combo kept live
+        if Demo.isOn, !Demo.autoplays { newSession.hold("demo") }  // a still board with the combo kept live
         let newScene = SlideScene(
             session: newSession, haptics: model.haptics, audio: model.audio,
             colorBlind: progress.settings.colorBlind, boardStyle: progress.board, candyStyle: progress.candyStyle,
@@ -145,9 +152,13 @@ struct EndlessView: View {
     /// Screenshot demo: the showcase move (a line of five in a combo) on the test's tap, so the
     /// screenshots are taken right after it; or straight to a record result.
     private func playDemo() {
+        if Demo.autoplays {
+            autoplay()
+            return
+        }
         guard Demo.showsResult else {
             if let current = scene {
-                current.onAnyTap = { [weak current] in current?.handleTap(on: SlideGame.showcaseMover) }
+                current.onAnyTap = { [weak current] in _ = current?.handleTap(on: SlideGame.showcaseMover) }
             }
             return
         }
@@ -159,6 +170,62 @@ struct EndlessView: View {
             outcome = result
             scene?.celebrate()
             showResult = true
+        }
+    }
+
+    /// Preview video: the game plays itself, quick setup taps and a pause after every pop, and starts a new
+    /// run when the board is full. Each tap is logged with its time (after one magenta sync frame) so the
+    /// video tools can cut the best moments and lay the sounds under them.
+    private func autoplay() {
+        session?.start()
+        Task { @MainActor in
+            let url = URL.documentsDirectory.appending(path: "autoplay.log")
+            try? await Task.sleep(for: .seconds(1))
+            syncFlash = true
+            var log = "\(Date().timeIntervalSince1970) sync 0 0\n"
+            try? await Task.sleep(for: .seconds(1))
+            syncFlash = false
+            try? await Task.sleep(for: .seconds(0.7))
+            while let current = session {
+                if current.isOver {
+                    // Board full: no thanks to the continue offer, show the result a moment, then a new run.
+                    try? await Task.sleep(for: .seconds(1.5))
+                    if offerRevive { finishRun() }
+                    try? await Task.sleep(for: .seconds(2.5))
+                    guard showResult else { continue }
+                    showResult = false
+                    outcome = nil
+                    current.restart()
+                    try? await Task.sleep(for: .seconds(1))
+                    continue
+                }
+                guard let id = await current.autoplayMove(), let board = scene, !current.isOver else {
+                    try? await Task.sleep(for: .seconds(0.4))
+                    continue
+                }
+                let report = board.handleTap(on: id)
+                let kind = switch report.move {
+                case .slid: "slide"
+                case .turned: "turn"
+                case .ignored: "none"
+                }
+                log += "\(Date().timeIntervalSince1970) \(kind) \(report.combo) \(report.celebration)\n"
+                try? log.write(to: url, atomically: true, encoding: .utf8)
+                try? await Task.sleep(for: .seconds(report.didPop ? 1.1 : 0.4))
+            }
+        }
+    }
+
+    /// A happy moment (a new record) is the right time to ask for stars: after a few runs, at most every 60 days
+    /// (iOS itself also limits how often the dialog really appears).
+    private func askForReviewIfDue() {
+        let key = "lastReviewRequest"
+        let last = UserDefaults.standard.object(forKey: key) as? Date ?? .distantPast
+        guard model.save.progress.endlessRuns >= 3, Date().timeIntervalSince(last) > 60 * 24 * 3600 else { return }
+        UserDefaults.standard.set(Date(), forKey: key)
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            requestReview()
         }
     }
 
@@ -196,6 +263,7 @@ struct EndlessView: View {
         model.reportAchievements(after: run)
         model.analytics.log(.endlessOver(score: run.score, seconds: Int(run.elapsed), stage: run.stage))
         model.ads.levelFinished(won: true)
+        if result?.newRecord == true, !Demo.isOn { askForReviewIfDue() }
         if result?.newRecord == true || result?.levelRewards.isEmpty == false {
             scene?.celebrate()
             model.haptics.success()

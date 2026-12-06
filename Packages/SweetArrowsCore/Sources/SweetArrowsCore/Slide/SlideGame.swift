@@ -393,6 +393,55 @@ public struct SlideGame: Sendable {
         }?.id
     }
 
+    /// The move a demo player makes (for the App Store preview video): a pop when there is one;
+    /// otherwise a move that sets up a pop for the next tap; otherwise, among the moves that set one up
+    /// within two taps (or all moves), the one that leaves the most same-colored candies side by side.
+    /// Nil when nothing can move.
+    public func autoplayMove() -> Int? {
+        if let pop = hint() { return pop }
+        let options = autoplayOptions()
+        guard !options.isEmpty else { return nil }
+        if let setup = options.first(where: { $0.after.hint() != nil }) { return setup.id }
+        let later = options.filter { option in
+            option.after.autoplayOptions().contains { $0.after.hint() != nil }
+        }
+        let pool = later.isEmpty ? options : later
+        let best = pool.enumerated().max { a, b in
+            let left = a.element.after.pairScore + (a.element.slid ? 1 : 0)
+            let right = b.element.after.pairScore + (b.element.slid ? 1 : 0)
+            return left != right ? left < right : a.offset > b.offset
+        }
+        return best?.element.id
+    }
+
+    /// How close the board is to lines: 2 points per pair of same-colored neighbors in a row or column,
+    /// 1 per pair with one gap between them.
+    var pairScore: Int {
+        var score = 0
+        for piece in pieces.values where piece.kind == .normal || piece.kind == .rainbow {
+            for (dx, dy) in [(1, 0), (0, 1)] {
+                for (step, points) in [(1, 2), (2, 1)] {
+                    let other = GridPoint(piece.position.x + dx * step, piece.position.y + dy * step)
+                    guard let next = self.piece(at: other), next.kind != .stone else { continue }
+                    if next.color == piece.color || next.kind == .rainbow || piece.kind == .rainbow {
+                        score += points
+                    }
+                }
+            }
+        }
+        return score
+    }
+
+    /// Every candy that can be tapped, with the board after the tap; slides first, then arrow turns.
+    private func autoplayOptions() -> [(id: Int, after: SlideGame, slid: Bool)] {
+        let all = sortedPieces.filter(\.canMove).map { piece -> (id: Int, after: SlideGame, slid: Bool) in
+            var trial = self
+            if case .slid = trial.tap(piece.id).move { return (piece.id, trial, true) }
+            return (piece.id, trial, false)
+        }
+        return all.filter(\.slid) + all.filter { !$0.slid }
+    }
+
     /// Hammer: takes one candy (or stone) off the board. No points.
     @discardableResult
     public mutating func smash(_ id: Int) -> Bool {
