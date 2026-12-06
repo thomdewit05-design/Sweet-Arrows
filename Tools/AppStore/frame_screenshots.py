@@ -6,6 +6,7 @@ Input:  <raw>/<lang>-<n>-<name>.png and <raw>/ipad-<lang>-<n>-<name>.png
 Output: <out>/<lang>/<n>-<name>.png, 1320 x 2868 (6.9-inch iPhone, accepted for all iPhones)
         <out>/<lang>-6.3/<n>-<name>.png, 1206 x 2622 (the 6.1/6.3-inch slot)
         <out>/<lang>-ipad/<n>-<name>.png, 2064 x 2752 (13-inch iPad)
+        <out>/<lang>-search/search.png, 3840 x 2560 (the "Search results" image: three phones and the subtitle)
         <out>/preview/*.jpg, contact sheets with every language (with --preview)
 
 Fonts: Fredoka for Latin text it covers; Noto Sans for other Latin and Cyrillic (pl, tr, vi, ru);
@@ -20,6 +21,7 @@ import json
 import math
 import os
 import random
+import re
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
@@ -27,6 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 FONTS = os.path.join(ROOT, "SweetArrows", "Resources", "Fonts")
 SMALL = (1206, 2622)  # iPhone 6.1"/6.3"
+SEARCH = (3840, 2560)  # "Search results" image in App Store Connect
+ICON = os.path.join(ROOT, "SweetArrows", "Resources", "Assets.xcassets", "AppIcon.appiconset", "AppIcon.png")
+LISTINGS = os.path.join(ROOT, "docs", "appstore", "listing")
 RAQM = features.check("raqm")
 
 # Order in the App Store, raw file name and background colors. Headlines come from headlines.json.
@@ -231,6 +236,103 @@ def phone(image, shot):
     image.paste(shot, (x + bezel, y + bezel), mask)
 
 
+def listing_subtitle(lang):
+    """The App Store subtitle of a language, from docs/appstore/listing/<lang>.md."""
+    path = os.path.join(LISTINGS, f"{lang}.md")
+    if not os.path.exists(path):
+        return None
+    match = re.search(r"\*\*Subtitel\*\*[^\n]*\n```\n(.*?)\n```", open(path, encoding="utf-8").read(), re.S)
+    return match.group(1).strip() if match else None
+
+
+def framed_phone(shot, screen_w, bezel=34, radius=120):
+    """A screenshot in a dark rounded phone frame, on a transparent canvas with room for its shadow."""
+    inner_h = round(shot.height * screen_w / shot.width)
+    shot = shot.convert("RGBA").resize((screen_w, inner_h), Image.LANCZOS)
+    frame_w, frame_h = screen_w + 2 * bezel, inner_h + 2 * bezel
+    pad = 140
+    canvas = Image.new("RGBA", (frame_w + 2 * pad, frame_h + 2 * pad), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle(
+        [pad, pad + 40, pad + frame_w, pad + frame_h + 40], radius + bezel, fill=(40, 10, 60, 130))
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(50)))
+    ImageDraw.Draw(canvas).rounded_rectangle(
+        [pad, pad, pad + frame_w, pad + frame_h], radius + bezel, fill=(28, 24, 34, 255))
+    mask = Image.new("L", shot.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, screen_w, inner_h], radius, fill=255)
+    canvas.paste(shot, (pad + bezel, pad + bezel), mask)
+    return canvas
+
+
+def search_banner(lang, raw_dir, subtitle):
+    """Landscape image for "Search results": icon, name and subtitle on one side, three phones on the other."""
+    files = [os.path.join(raw_dir, f"{lang}-{name}.png") for name in ("2-home", "1-game-01", "4-shop")]
+    if not all(os.path.exists(f) for f in files):
+        return None
+    w, h = SEARCH
+    image = Image.new("RGB", (w, h))
+    draw = ImageDraw.Draw(image)
+    a, b = rgb(0xFF5C8A), rgb(0xA259FF)
+    for y in range(h):
+        t = y / (h - 1)
+        draw.line([(0, y), (w, y)], fill=tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)))
+    image = image.convert("RGBA")
+    layer = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    layer_draw = ImageDraw.Draw(layer)
+    rnd = random.Random(7)
+    for _ in range(22):
+        r = rnd.randint(120, 360)
+        x, y = rnd.randint(-r, w + r), rnd.randint(-r, h + r)
+        layer_draw.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, rnd.randint(16, 36)))
+    image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(2)))
+
+    rtl = lang == "ar"
+    text_w = 1400
+    text_x = w - 160 - text_w if rtl else 160
+    phones_center = 1150 if rtl else w - 1150
+
+    # Three phones: the game in front, home and shop tilted behind it.
+    for path, dx, angle, screen_w in ((files[0], -560, 7, 640), (files[2], 560, -7, 640), (files[1], 0, 0, 760)):
+        phone_img = framed_phone(Image.open(path), screen_w)
+        if angle:
+            phone_img = phone_img.rotate(angle, resample=Image.BICUBIC, expand=True)
+        cy = h // 2 + (60 if angle else 0)
+        image.alpha_composite(phone_img, (phones_center + dx - phone_img.width // 2, cy - phone_img.height // 2))
+
+    # Icon, name and subtitle.
+    icon_size = 560
+    icon = Image.open(ICON).convert("RGBA").resize((icon_size, icon_size), Image.LANCZOS)
+    mask = Image.new("L", icon.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, icon_size, icon_size], int(icon_size * 0.225), fill=255)
+    name_font = ImageFont.truetype(FREDOKA[0], 230)
+    setter = Typesetter(lang, [("Sweet Arrows", subtitle)]) if subtitle else None
+    sub_font, sub_lines, sub_size = (setter.fit(draw, subtitle, 150, 96, text_w, bold=True)
+                                     if setter else (None, [], 0))
+    sub_h = int(sub_size * 1.3)
+    total = icon_size + 90 + 300 + 40 + sub_h * len(sub_lines)
+    y = (h - total) // 2
+    icon_x = text_x + (text_w - icon_size if rtl else 0)
+    shadow = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle([icon_x, y + 30, icon_x + icon_size, y + icon_size + 30],
+                                             int(icon_size * 0.225), fill=(40, 10, 60, 120))
+    image.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(40)))
+    image.paste(icon, (icon_x, y), mask)
+    y += icon_size + 90
+    draw = ImageDraw.Draw(image)
+
+    def place(width):
+        return text_x + text_w - width if rtl else text_x
+
+    for dy, fill in ((10, (60, 20, 70, 110)), (0, "white")):
+        draw.text((place(draw.textlength("Sweet Arrows", font=name_font)), y + dy), "Sweet Arrows",
+                  font=name_font, fill=fill)
+    y += 300 + 40
+    for i, line in enumerate(sub_lines):
+        setter.draw(draw, (place(setter.length(draw, line, sub_font)), y + i * sub_h), line, sub_font,
+                    (255, 255, 255, 240))
+    return image.convert("RGB")
+
+
 def contact_sheet(paths, out_path, columns=7, thumb_w=300):
     """One small picture per language, to look at all of them at once."""
     if not paths:
@@ -293,10 +395,21 @@ def main():
                     os.makedirs(small_dir, exist_ok=True)
                     image.resize(SMALL, Image.LANCZOS).save(os.path.join(small_dir, f"{name}.png"))
                 made += 1
+    searches = []
+    for lang in languages:
+        image = search_banner(lang, args.raw, listing_subtitle(lang))
+        if image is None:
+            continue
+        out_dir = os.path.join(args.out, f"{lang}-search")
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.join(out_dir, "search.png")
+        image.save(path)
+        searches.append((lang, path))
     if args.preview:
+        contact_sheet(searches, os.path.join(args.out, "preview", "search.jpg"), columns=4, thumb_w=480)
         for (device, name), paths in sheets.items():
             contact_sheet(paths, os.path.join(args.out, "preview", f"{device}-{name}.jpg"))
-    print(f"made {made} screenshots (raqm: {RAQM})")
+    print(f"made {made} screenshots and {len(searches)} search images (raqm: {RAQM})")
 
 
 if __name__ == "__main__":
