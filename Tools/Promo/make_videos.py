@@ -14,6 +14,7 @@ Output in <out>:
   App Store preview/iPad 12.9-13 inch (1200x1600).mp4
   TikTok Reels Shorts/<Nederlands|English>/<n>-<name>.mp4   1080 x 1920, about 9 s, hook text on top
   TikTok Reels Shorts/Bijschriften.txt                       caption and hashtags per clip
+  TikTok video/Sweet Arrows TikTok (<language>).mp4          about 21 s: hook, best moments with captions, end card
   preview/*.jpg                                              stills to check the result (with --preview)
 
 The sound is rebuilt from the tap log with the game's own sounds and music, because simulator recordings are silent.
@@ -150,9 +151,9 @@ def pop_moments(events, count, length, first=0.0):
     return sorted(chosen)
 
 
-def soundtrack(events, segments, path):
+def soundtrack(events, segments, path, tail=0.0):
     """Music plus the game's sounds at the logged taps, for the given (start, end) pieces of the recording,
-    written as one stereo WAV."""
+    written as one stereo WAV. `tail` adds seconds of music with a win jingle at the end (for an end card)."""
     sounds = {}
 
     def piece(start, end):
@@ -181,7 +182,11 @@ def soundtrack(events, segments, path):
                     add("star", t + 0.3, 0.6)
         return track
 
-    effects = np.concatenate([piece(a, b) for a, b in segments])
+    effects = np.concatenate([piece(a, b) for a, b in segments] + [np.zeros(int(tail * RATE), dtype=np.float32)])
+    if tail > 0:
+        win = read_wav(os.path.join(SOUNDS, "win.wav")) * 0.8
+        begin = len(effects) - int(tail * RATE)
+        effects[begin:begin + len(win)] += win[:len(effects) - begin]
     track = effects + np.resize(read_wav(MUSIC), len(effects)) * 0.35
     fade = int(0.8 * RATE)
     track[-fade:] *= np.linspace(1, 0, fade)
@@ -298,6 +303,102 @@ def short_clip(raw, events, start, length, overlay, out_path, temp):
            "-c:a", "aac", "-b:a", "192k", "-t", f"{length}", "-movflags", "+faststart", out_path)
 
 
+# The full TikTok video: hook, the best moments with a caption each, end card with the download call.
+TIKTOK_SECONDS = 18.0
+END_SECONDS = 3.0
+TIKTOK = {
+    "nl": dict(
+        file="Sweet Arrows TikTok (Nederlands).mp4",
+        footer="Sweet Arrows",
+        captions=["Dit spelletje is veel te verslavend", "Tik op een snoepje...", "...het glijdt tot het botst",
+                  "3 op een rij = PLOP!", "Combo's geven extra punten", "Hoe lang hou jij het vol?"],
+        end=("Gratis in de App Store", "Zoek op Sweet Arrows"),
+        caption="Dit spelletje is veel te verslavend \U0001F36C Tik, glijd en plop: zet 3 snoepjes van een kleur "
+                "op een rij voordat het bord vol is. Hoe lang hou jij het vol? Gratis in de App Store "
+                "(link in bio).\n#sweetarrows #puzzelspel #satisfying #iphonegames #mobilegame #fyp #voorjou",
+    ),
+    "en": dict(
+        file="Sweet Arrows TikTok (English).mp4",
+        footer="Sweet Arrows",
+        captions=["This game is way too addictive", "Tap a candy...", "...it slides until it hits something",
+                  "3 in a row = POP!", "Combos score extra points", "How long can you last?"],
+        end=("Free on the App Store", "Search for Sweet Arrows"),
+        caption="This game is way too addictive \U0001F36C Tap, slide and pop: line up 3 candies of a color "
+                "before the board fills up. How long can you last? Free on the App Store (link in bio).\n"
+                "#sweetarrows #puzzlegame #satisfying #iphonegames #mobilegames #fyp #oddlysatisfying",
+    ),
+}
+ICON = os.path.join(ROOT, "SweetArrows", "Resources", "Assets.xcassets", "AppIcon.appiconset", "AppIcon.png")
+
+
+def end_card(lines, path):
+    """Last frames: the app icon, the name and where to get it."""
+    image = Image.new("RGB", (CLIP_W, CLIP_H))
+    draw = ImageDraw.Draw(image)
+    for y in range(CLIP_H):
+        t = y / (CLIP_H - 1)
+        a, b = (0xFF, 0x5C, 0x8A), (0xA2, 0x59, 0xFF)
+        draw.line([(0, y), (CLIP_W, y)], fill=tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)))
+    image = image.convert("RGBA")
+    size = 420
+    icon = Image.open(ICON).convert("RGBA").resize((size, size), Image.LANCZOS)
+    mask = Image.new("L", icon.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size, size], int(size * 0.225), fill=255)
+    x, y = (CLIP_W - size) // 2, 480
+    shadow = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle([x, y + 30, x + size, y + size + 30], int(size * 0.225),
+                                             fill=(40, 10, 60, 130))
+    image.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(35)))
+    image.paste(icon, (x, y), mask)
+    draw = ImageDraw.Draw(image)
+    name_font = ImageFont.truetype(FONT, 130)
+    big = ImageFont.truetype(FONT, 72)
+    small = ImageFont.truetype(FONT_MEDIUM, 52)
+    y += size + 80
+    for text, font, fill, gap in (("Sweet Arrows", name_font, "white", 170), (lines[0], big, "white", 100),
+                                  (lines[1], small, (255, 255, 255, 230), 0)):
+        draw.text(((CLIP_W - draw.textlength(text, font=font)) / 2, y), text, font=font, fill=fill)
+        y += gap
+    image.convert("RGB").save(path)
+
+
+def tiktok_video(raw, events, first, lang, out_path, temp):
+    spec = TIKTOK[lang]
+    segments = highlight_segments(events, first, TIKTOK_SECONDS, before=1.6, after=1.8)
+    total = sum(b - a for a, b in segments)
+    audio = os.path.join(temp, f"tiktok-{lang}.wav")
+    soundtrack(events, segments, audio, tail=END_SECONDS)
+    # One caption per piece; the hook stays on the first piece.
+    overlays, times, at = [], [], 0.0
+    for index, (a, b) in enumerate(segments):
+        caption = spec["captions"][min(index, len(spec["captions"]) - 1)]
+        path = os.path.join(temp, f"tiktok-{lang}-{index}.png")
+        clip_overlay(caption, spec["footer"], path)
+        overlays.append(path)
+        times.append((at, at + (b - a)))
+        at += b - a
+    card = os.path.join(temp, f"tiktok-{lang}-end.png")
+    end_card(spec["end"], card)
+
+    x, y, w, h = SCREEN
+    inputs = ["-i", raw]
+    for path in overlays:
+        inputs += ["-loop", "1", "-t", f"{total:.3f}", "-i", path]
+    inputs += ["-loop", "1", "-t", f"{END_SECONDS}", "-framerate", "30", "-i", card, "-i", audio]
+    graph = video_filter(segments, f"scale={w}:{h},setsar=1").replace("[v]", "[game]")
+    graph += f";color=c=black:s={CLIP_W}x{CLIP_H}:r=30:d={total:.3f}[bg];[bg][game]overlay={x}:{y}[m0]"
+    for index, (a, b) in enumerate(times):
+        graph += (f";[m{index}][{index + 1}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'"
+                  f"[m{index + 1}]")
+    end_input = len(overlays) + 1
+    graph += (f";[m{len(overlays)}]format=yuv420p,setsar=1[main];[{end_input}:v]fps=30,format=yuv420p,setsar=1[end]"
+              ";[main][end]concat=n=2:v=1:a=0[v]")
+    ffmpeg(*inputs, "-filter_complex", graph, "-map", "[v]", "-map", f"{end_input + 1}:a",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", "30", "-c:a", "aac", "-b:a", "192k",
+           "-t", f"{total + END_SECONDS:.3f}", "-movflags", "+faststart", out_path)
+    return total + END_SECONDS
+
+
 def still(video, at, path):
     ffmpeg("-ss", f"{at}", "-i", video, "-frames:v", "1", "-q:v", "3", path)
 
@@ -349,6 +450,20 @@ def main():
             with open(os.path.join(social, "Bijschriften.txt"), "w", encoding="utf-8") as f:
                 f.write("Bijschrift en hashtags om onder elke video te zetten.\n\n" + "\n".join(captions))
             print(f"{len(starts)} clips per language")
+
+            tiktok = os.path.join(args.out, "TikTok video")
+            os.makedirs(tiktok, exist_ok=True)
+            texts = []
+            for lang, spec in TIKTOK.items():
+                path = os.path.join(tiktok, spec["file"])
+                seconds = tiktok_video(raw, events, first, lang, path, temp)
+                texts.append(f"=== {LANGUAGES[lang][0]} ===\n{spec['caption']}\n")
+                print(f"{spec['file']}: {seconds:.1f} s")
+                if args.preview:
+                    for at in (1.0, 7.0, seconds - 1.0):
+                        still(path, at, os.path.join(stills, f"tiktok-{lang}-{int(at):02d}s.jpg"))
+            with open(os.path.join(tiktok, "Bijschrift.txt"), "w", encoding="utf-8") as f:
+                f.write("Plak dit onder de video op TikTok. Zet de App Store-link in je bio.\n\n" + "\n".join(texts))
 
 
 if __name__ == "__main__":
