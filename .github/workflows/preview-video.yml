@@ -5,6 +5,11 @@ name: Preview video and promo clips
 # (Tools/Promo/make_videos.py). Result: one ZIP "promo-videos" and stills in docs/promo/preview.
 on:
   workflow_dispatch:
+    inputs:
+      reuse_run:
+        description: "Run id of an earlier run whose recordings to cut again (empty = record new ones)"
+        required: false
+        default: ""
   push:
     paths:
       - .github/workflows/preview-video.yml
@@ -13,9 +18,11 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   record:
+    if: github.event.inputs.reuse_run == '' || github.event.inputs.reuse_run == null
     runs-on: macos-15
     timeout-minutes: 60
     strategy:
@@ -85,7 +92,7 @@ jobs:
 
   edit:
     needs: record
-    if: always()
+    if: always() && (needs.record.result == 'success' || github.event.inputs.reuse_run != '')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -94,11 +101,15 @@ jobs:
         with:
           name: take-iphone
           path: take/iphone
+          run-id: ${{ github.event.inputs.reuse_run || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
           name: take-ipad
           path: take/ipad
+          run-id: ${{ github.event.inputs.reuse_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: ffmpeg, numpy and Pillow
         run: |
           sudo apt-get update -q
