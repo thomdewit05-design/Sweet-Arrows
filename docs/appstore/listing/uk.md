@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Ukrainian (uk)
+# Sweet Arrows — App Store-tekst: Oekraïens (uk)
 
-In App Store Connect: taal **Ukrainian**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Oekraïens**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

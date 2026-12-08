@@ -128,6 +128,96 @@
             "state": "translated",
             "value": "Sweet Arrows ใช้ข้อมูลนี้เพื่อแสดงโฆษณาที่ตรงใจคุณมากขึ้น ไม่ว่าอย่างไรก็เล่นเกมได้ครบทุกอย่าง"
           }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows ho fa servir per mostrar-te anuncis més rellevants. El joc es pot jugar sencer igualment."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows to používá, aby ti ukazoval relevantnější reklamy. Hra zůstane plně hratelná tak jako tak."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows bruger dette til at vise dig mere relevante reklamer. Spillet kan spilles fuldt ud uanset hvad."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Sweet Arrows το χρησιμοποιεί για να σου δείχνει πιο σχετικές διαφημίσεις. Το παιχνίδι παίζεται πλήρως σε κάθε περίπτωση."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows käyttää tätä näyttääkseen sinulle osuvampia mainoksia. Peli on joka tapauksessa täysin pelattava."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows משתמש בזה כדי להציג לכם פרסומות רלוונטיות יותר. המשחק נשאר זמין במלואו בכל מקרה."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows to koristi kako bi ti prikazivao relevantnije oglase. Igra ostaje potpuno igriva u svakom slučaju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Sweet Arrows ezt arra használja, hogy relevánsabb reklámokat mutasson. A játék így is, úgy is teljesen játszható."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows menggunakan ini untuk menunjukkan iklan yang lebih relevan kepada anda. Permainan tetap boleh dimainkan sepenuhnya walau apa pun pilihan anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows bruker dette for å vise deg mer relevant reklame. Spillet kan spilles fullt ut uansett."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Sweet Arrows usa isto para te mostrar anúncios mais relevantes. O jogo continua totalmente jogável, aceites ou não."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows folosește asta ca să-ți arate reclame mai relevante. Jocul rămâne complet jucabil oricum."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows to používa, aby ti ukazoval relevantnejšie reklamy. Hra zostane plne hrateľná tak či tak."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows använder detta för att visa dig mer relevant reklam. Spelet går att spela fullt ut i vilket fall."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet Arrows використовує це, щоб показувати тобі цікавішу рекламу. Грати можна повністю в будь-якому разі."
+          }
         }
       }
     }

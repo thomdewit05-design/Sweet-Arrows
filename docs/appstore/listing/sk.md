@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Slovak (sk)
+# Sweet Arrows — App Store-tekst: Slowaaks (sk)
 
-In App Store Connect: taal **Slovak**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Slowaaks**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

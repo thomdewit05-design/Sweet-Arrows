@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Swedish (sv)
+# Sweet Arrows — App Store-tekst: Zweeds (sv)
 
-In App Store Connect: taal **Swedish**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Zweeds**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Finnish (fi)
+# Sweet Arrows — App Store-tekst: Fins (fi)
 
-In App Store Connect: taal **Finnish**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Fins**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

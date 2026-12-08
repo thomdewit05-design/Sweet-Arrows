@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Portuguese (Portugal) (pt-PT)
+# Sweet Arrows — App Store-tekst: Portugees (Portugal) (pt-PT)
 
-In App Store Connect: taal **Portuguese (Portugal)**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Portugees (Portugal)**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

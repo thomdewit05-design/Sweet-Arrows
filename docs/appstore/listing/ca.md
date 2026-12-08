@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Catalan (ca)
+# Sweet Arrows — App Store-tekst: Catalaans (ca)
 
-In App Store Connect: taal **Catalan**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Catalaans**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

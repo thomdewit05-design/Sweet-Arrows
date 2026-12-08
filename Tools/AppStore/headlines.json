@@ -132,5 +132,110 @@
     ["Phá kỷ lục của bạn", "Càng nhanh, điểm càng cao"],
     ["Diện mạo mới cho kẹo", "Kiếm xu và chọn phong cách"],
     ["Quà mỗi ngày", "Chơi liên tục để nhận quà lớn hơn"]
+  ],
+  "ca": [
+    ["Toca. Llisca. Rebenta!", "Posa 3 llaminadures del mateix color en línia"],
+    ["Missions noves cada dia", "Puja de nivell i mantén la ratxa"],
+    ["Supera el teu rècord", "Com més ràpid va, més punts fas"],
+    ["Un aspecte nou per a les llaminadures", "Guanya monedes i tria el teu estil"],
+    ["Un regal cada dia", "Juga dies seguits per a regals més grans"]
+  ],
+  "cs": [
+    ["Klepni. Posuň. Prask!", "Seřaď 3 bonbony stejné barvy"],
+    ["Každý den nové úkoly", "Postupuj na vyšší úroveň a drž sérii"],
+    ["Překonej svůj rekord", "Čím rychleji, tím víc bodů"],
+    ["Nový vzhled bonbonů", "Vydělej mince a vyber si styl"],
+    ["Každý den dárek", "Hraj dny v řadě pro větší dárky"]
+  ],
+  "da": [
+    ["Tryk. Glid. Pop!", "Sæt 3 stykker slik i samme farve på række"],
+    ["Nye opgaver hver dag", "Stig i niveau og hold din stime i live"],
+    ["Slå din rekord", "Jo hurtigere det går, jo flere point"],
+    ["Nyt look til dit slik", "Tjen mønter og vælg din stil"],
+    ["En gave hver dag", "Spil dage i træk for større gaver"]
+  ],
+  "el": [
+    ["Πάτα. Γλίστρα. Σκάσε!", "Βάλε 3 καραμέλες ίδιου χρώματος στη σειρά"],
+    ["Νέες αποστολές κάθε μέρα", "Ανέβα επίπεδο και κράτα το σερί σου"],
+    ["Σπάσε το ρεκόρ σου", "Όσο πιο γρήγορα, τόσο περισσότεροι πόντοι"],
+    ["Νέα εμφάνιση για τις καραμέλες σου", "Κέρδισε νομίσματα και διάλεξε στυλ"],
+    ["Ένα δώρο κάθε μέρα", "Παίξε συνεχόμενες μέρες για μεγαλύτερα δώρα"]
+  ],
+  "fi": [
+    ["Napauta. Liu'uta. Poks!", "Laita 3 samanväristä karkkia riviin"],
+    ["Uusia tehtäviä joka päivä", "Nouse tasoja ja pidä putki käynnissä"],
+    ["Riko ennätyksesi", "Mitä nopeampi tahti, sitä enemmän pisteitä"],
+    ["Uusi ilme karkeillesi", "Ansaitse kolikoita ja valitse tyylisi"],
+    ["Lahja joka päivä", "Pelaa päiviä putkeen, niin lahjat kasvavat"]
+  ],
+  "he": [
+    ["הקישו. החליקו. פוצצו!", "סדרו 3 סוכריות באותו צבע"],
+    ["משימות חדשות כל יום", "עלו רמה ושמרו על הרצף"],
+    ["שברו את השיא", "ככל שזה מהיר יותר, תצברו יותר נקודות"],
+    ["מראה חדש לסוכריות", "הרוויחו מטבעות ובחרו סגנון"],
+    ["מתנה כל יום", "שחקו ימים ברצף למתנות גדולות יותר"]
+  ],
+  "hr": [
+    ["Dodirni. Klizni. Pop!", "Složi 3 bombona iste boje"],
+    ["Nove misije svaki dan", "Napreduj razinama i čuvaj niz"],
+    ["Obori svoj rekord", "Što brže ide, to više bodova"],
+    ["Novi izgled bombona", "Skupljaj novčiće i biraj stil"],
+    ["Poklon svaki dan", "Igraj danima zaredom za veće poklone"]
+  ],
+  "hu": [
+    ["Koppints. Csússz. Pukk!", "Rakj ki 3 egyszínű cukorkát egy sorba"],
+    ["Új küldetések minden nap", "Lépj szintet, és tartsd meg a sorozatod"],
+    ["Döntsd meg a rekordod", "Minél gyorsabb, annál több a pont"],
+    ["Új külső a cukorkáidnak", "Gyűjts érméket, és válaszd ki a stílusod"],
+    ["Ajándék minden nap", "Játssz napról napra a nagyobb ajándékokért"]
+  ],
+  "ms": [
+    ["Ketik. Gelongsor. Letup!", "Susun 3 gula-gula warna sama"],
+    ["Misi baharu setiap hari", "Naik tahap dan kekalkan rentetan anda"],
+    ["Pecahkan rekod anda", "Lagi laju, lagi banyak mata"],
+    ["Rupa baharu gula-gula anda", "Kumpul syiling dan pilih gaya anda"],
+    ["Hadiah setiap hari", "Main hari berturut-turut untuk hadiah lebih besar"]
+  ],
+  "nb": [
+    ["Trykk. Gli. Popp!", "Sett 3 godterier i samme farge på rad"],
+    ["Nye oppdrag hver dag", "Gå opp i nivå og hold rekka di i live"],
+    ["Slå rekorden din", "Jo raskere det går, jo flere poeng"],
+    ["Ny stil på godteriet", "Tjen mynter og velg din stil"],
+    ["En gave hver dag", "Spill dager på rad for større gaver"]
+  ],
+  "pt-PT": [
+    ["Toca. Desliza. Rebenta!", "Alinha 3 doces da mesma cor"],
+    ["Novas missões todos os dias", "Sobe de nível e mantém a tua sequência"],
+    ["Bate o teu recorde", "Quanto mais rápido, mais pontos fazes"],
+    ["Um visual novo para os teus doces", "Ganha moedas e escolhe o teu estilo"],
+    ["Um presente todos os dias", "Joga dias seguidos para presentes maiores"]
+  ],
+  "ro": [
+    ["Atinge. Glisează. Poc!", "Aliniază 3 bomboane de aceeași culoare"],
+    ["Misiuni noi în fiecare zi", "Crești în nivel și îți păstrezi seria"],
+    ["Bate-ți recordul", "Cu cât e mai rapid, cu atât mai multe puncte"],
+    ["Look nou pentru bomboane", "Câștigă monede și alege-ți stilul"],
+    ["Un cadou în fiecare zi", "Joacă zile la rând pentru cadouri mai mari"]
+  ],
+  "sk": [
+    ["Ťukni. Posuň. Prask!", "Zoraď 3 cukríky rovnakej farby"],
+    ["Každý deň nové úlohy", "Postupuj na vyššiu úroveň a drž sériu"],
+    ["Prekonaj svoj rekord", "Čím rýchlejšie, tým viac bodov"],
+    ["Nový vzhľad cukríkov", "Zarob mince a vyber si štýl"],
+    ["Každý deň darček", "Hraj dni za sebou pre väčšie darčeky"]
+  ],
+  "sv": [
+    ["Tryck. Glid. Poppa!", "Ställ 3 godisbitar i samma färg i rad"],
+    ["Nya uppdrag varje dag", "Gå upp i nivå och håll din svit vid liv"],
+    ["Slå ditt rekord", "Ju snabbare det går, desto mer poäng"],
+    ["Ny stil på ditt godis", "Tjäna mynt och välj din stil"],
+    ["En gåva varje dag", "Spela dagar i rad för större gåvor"]
+  ],
+  "uk": [
+    ["Торкнись. Ковзни. Лусни!", "Збери 3 цукерки одного кольору"],
+    ["Нові завдання щодня", "Підвищуй рівень і тримай серію"],
+    ["Побий свій рекорд", "Що швидше гра, то більше очок"],
+    ["Нові образи для цукерок", "Заробляй монети й обирай стиль"],
+    ["Подарунок щодня", "Грай дні поспіль — більші подарунки"]
   ]
 }

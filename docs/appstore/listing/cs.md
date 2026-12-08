@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Czech (cs)
+# Sweet Arrows — App Store-tekst: Tsjechisch (cs)
 
-In App Store Connect: taal **Czech**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Tsjechisch**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

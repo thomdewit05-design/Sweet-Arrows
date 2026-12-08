@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Greek (el)
+# Sweet Arrows — App Store-tekst: Grieks (el)
 
-In App Store Connect: taal **Greek**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Grieks**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```
@@ -50,7 +50,7 @@ Sweet Arrows
 
 **Trefwoorden** (max. 100)
 ```
-γρίφος,παζλ,καραμέλες,match 3,τρίλιζα,βέλη,γρίφοι,λογική,κόμπο,offline,χαλαρωτικό,εύκολο
+γρίφοι,παζλ,καραμέλες,match 3,3 στη σειρά,αντιστοίχιση,βέλη,λογική,κόμπο,offline,χαλαρωτικό
 ```
 
 **Nieuw in versie 1.0.1** (max. 4000)

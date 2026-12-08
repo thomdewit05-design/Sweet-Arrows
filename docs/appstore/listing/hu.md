@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Hungarian (hu)
+# Sweet Arrows — App Store-tekst: Hongaars (hu)
 
-In App Store Connect: taal **Hungarian**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Hongaars**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Norwegian (Bokmål) (nb)
+# Sweet Arrows — App Store-tekst: Noors (nb)
 
-In App Store Connect: taal **Norwegian**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Noors**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

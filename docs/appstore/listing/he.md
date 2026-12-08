@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Hebrew (he)
+# Sweet Arrows — App Store-tekst: Hebreeuws (he)
 
-In App Store Connect: taal **Hebrew**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Hebreeuws**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```
@@ -50,7 +50,7 @@ Sweet Arrows הוא חינמי ומכיל פרסומות. אין רכישות ב
 
 **Trefwoorden** (max. 100)
 ```
-פאזל,סוכריות,התאמה,שלוש בשורה,חיצים,חשיבה,היגיון,קומבו,אופליין,רגוע,משחק חשיבה,לוח
+פאזל,סוכריות,התאמה,שלוש בשורה,חיצים,חשיבה,היגיון,קומבו,אופליין,רגוע,התאמה 3,לוח,קזואל
 ```
 
 **Nieuw in versie 1.0.1** (max. 4000)

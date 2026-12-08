@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Danish (da)
+# Sweet Arrows — App Store-tekst: Deens (da)
 
-In App Store Connect: taal **Danish**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Deens**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

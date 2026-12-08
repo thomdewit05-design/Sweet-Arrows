@@ -1,4 +1,4 @@
-# Sweet Arrows — alle App Store-teksten (29 talen)
+# Sweet Arrows — alle App Store-teksten (34 talen)
 
 ## Opdracht voor Claude in Chrome
 
@@ -65,6 +65,11 @@ Alle teksten passen binnen Apple's limieten (naam en subtitel 30 tekens, promoti
 - Noors (nb)
 - Fins (fi)
 - Hongaars (hu)
+- Grieks (el)
+- Hebreeuws (he)
+- Maleis (ms)
+- Catalaans (ca)
+- Portugees (Portugal) (pt-PT)
 
 
 ---
@@ -116,7 +121,7 @@ EN VERDER
 • Ranglijst en prestaties via Game Center
 • Muziek die vrolijker wordt naarmate het spel sneller gaat
 • Kleurenblindstand, en geluid, muziek en trillingen apart aan of uit
-• Speel op iPhone en iPad, in 19 talen
+• Speel op iPhone en iPad, in 34 talen
 
 Sweet Arrows is gratis en bevat advertenties. Er zijn geen in-app-aankopen: alles verdien je door te spelen.
 ```
@@ -191,7 +196,7 @@ AND MORE
 • Leaderboard and achievements with Game Center
 • Music that gets livelier as the game speeds up
 • Color-blind mode, and sound, music and vibration each on or off
-• Play on iPhone and iPad, in 19 languages
+• Play on iPhone and iPad, in 34 languages
 
 Sweet Arrows is free and contains ads. There are no in-app purchases: you earn everything by playing.
 ```
@@ -266,7 +271,7 @@ UND AUSSERDEM
 • Bestenliste und Erfolge mit Game Center
 • Musik, die lebhafter wird, je schneller das Spiel wird
 • Farbenblind-Modus, dazu Ton, Musik und Vibration einzeln ein- oder ausschaltbar
-• Spiele auf iPhone und iPad, in 19 Sprachen
+• Spiele auf iPhone und iPad, in 34 Sprachen
 
 Sweet Arrows ist kostenlos und enthält Werbung. Es gibt keine In-App-Käufe: Alles verdienst du dir beim Spielen.
 ```
@@ -341,7 +346,7 @@ ET AUSSI
 • Classement et succès avec Game Center
 • Une musique qui s'anime à mesure que le jeu accélère
 • Mode daltonien, et son, musique et vibrations réglables séparément
-• Joue sur iPhone et iPad, en 19 langues
+• Joue sur iPhone et iPad, en 34 langues
 
 Sweet Arrows est gratuit et contient des publicités. Aucun achat intégré : tu gagnes tout en jouant.
 ```
@@ -416,7 +421,7 @@ Y ADEMÁS
 • Clasificación y logros con Game Center
 • Música que se anima a medida que el juego acelera
 • Modo para daltónicos, y sonido, música y vibración por separado
-• Juega en iPhone y iPad, en 19 idiomas
+• Juega en iPhone y iPad, en 34 idiomas
 
 Sweet Arrows es gratis y contiene anuncios. No hay compras dentro de la app: todo se gana jugando.
 ```
@@ -491,7 +496,7 @@ E INOLTRE
 • Classifica e obiettivi con Game Center
 • Musica che si anima man mano che il gioco accelera
 • Modalità daltonici, e suoni, musica e vibrazione attivabili separatamente
-• Gioca su iPhone e iPad, in 19 lingue
+• Gioca su iPhone e iPad, in 34 lingue
 
 Sweet Arrows è gratuito e contiene pubblicità. Nessun acquisto in-app: tutto si guadagna giocando.
 ```
@@ -566,7 +571,7 @@ E MAIS
 • Ranking e conquistas com o Game Center
 • Música que fica mais animada conforme o jogo acelera
 • Modo daltônico, e som, música e vibração ligados ou desligados separadamente
-• Jogue no iPhone e no iPad, em 19 idiomas
+• Jogue no iPhone e no iPad, em 34 idiomas
 
 Sweet Arrows é grátis e contém anúncios. Não há compras no app: você ganha tudo jogando.
 ```
@@ -641,7 +646,7 @@ I JESZCZE
 • Ranking i osiągnięcia w Game Center
 • Muzyka, która ożywia się, gdy gra przyspiesza
 • Tryb dla daltonistów oraz osobno włączany dźwięk, muzyka i wibracje
-• Graj na iPhonie i iPadzie, w 19 językach
+• Graj na iPhonie i iPadzie, w 34 językach
 
 Sweet Arrows jest darmowe i zawiera reklamy. Nie ma zakupów w aplikacji: wszystko zdobywasz, grając.
 ```
@@ -716,7 +721,7 @@ DAHASI
 • Game Center ile skor tablosu ve başarılar
 • Oyun hızlandıkça coşan müzik
 • Renk körlüğü modu; ses, müzik ve titreşim ayrı ayrı açılıp kapanır
-• iPhone ve iPad'de, 19 dilde oyna
+• iPhone ve iPad'de, 34 dilde oyna
 
 Sweet Arrows ücretsizdir ve reklam içerir. Uygulama içi satın alma yoktur: her şeyi oynayarak kazanırsın.
 ```
@@ -791,7 +796,7 @@ Sweet Arrows — весёлая головоломка для короткого
 • Таблица лидеров и достижения в Game Center
 • Музыка становится бодрее, когда игра ускоряется
 • Режим для дальтоников, а также звук, музыка и вибрация отдельно
-• Играй на iPhone и iPad, на 19 языках
+• Играй на iPhone и iPad, на 34 языках
 
 Sweet Arrows — бесплатная игра с рекламой. Встроенных покупок нет: всё зарабатывается в игре.
 ```
@@ -866,7 +871,7 @@ Sweet Arrows は、ちょっとしたすきま時間にも、じっくり遊ぶ�
 • Game Center のランキングと実績
 • ゲームが速くなるほど盛り上がる音楽
 • 色覚サポートモード、サウンド・音楽・振動はそれぞれオン／オフ
-• iPhone と iPad で、19の言語に対応
+• iPhone と iPad で、34の言語に対応
 
 Sweet Arrows は無料で、広告が表示されます。アプリ内課金はありません。すべて遊んで手に入ります。
 ```
@@ -941,7 +946,7 @@ Sweet Arrows는 잠깐의 휴식에도, 긴 저녁에도 딱 맞는 즐거운 �
 • Game Center 순위표와 업적
 • 게임이 빨라질수록 신나는 음악
 • 색각 이상 모드, 효과음·음악·진동 각각 켜고 끄기
-• iPhone과 iPad에서, 19개 언어로
+• iPhone과 iPad에서, 34개 언어로
 
 Sweet Arrows는 무료이며 광고가 포함되어 있어요. 앱 내 구입은 없어요. 모든 것은 플레이로 얻어요.
 ```
@@ -1016,7 +1021,7 @@ Sweet Arrows 是一款欢乐的益智游戏，适合碎片时间，也适合玩�
 • Game Center 排行榜和成就
 • 游戏越快，音乐越欢快
 • 色盲模式，音效、音乐和振动可分别开关
-• 支持 iPhone 和 iPad，19 种语言
+• 支持 iPhone 和 iPad，34 种语言
 
 Sweet Arrows 免费游玩，含有广告。没有任何 App 内购买：一切都靠玩游戏获得。
 ```
@@ -1091,7 +1096,7 @@ Sweet Arrows 是一款歡樂的益智遊戲，適合零碎時間，也適合玩�
 • Game Center 排行榜和成就
 • 遊戲越快，音樂越歡快
 • 色盲模式，音效、音樂和震動可分別開關
-• 支援 iPhone 和 iPad，19 種語言
+• 支援 iPhone 和 iPad，34 種語言
 
 Sweet Arrows 免費遊玩，含有廣告。沒有任何 App 內購買：一切都靠玩遊戲獲得。
 ```
@@ -1166,7 +1171,7 @@ Sweet Arrows لعبة ألغاز مبهجة لاستراحة قصيرة أو ل�
 • لوحة صدارة وإنجازات عبر Game Center
 • موسيقى تزداد حيوية كلما تسارعت اللعبة
 • وضع عمى الألوان، والصوت والموسيقى والاهتزاز كلٌّ على حدة
-• العب على iPhone وiPad، بـ 19 لغة
+• العب على iPhone وiPad، بـ 34 لغة
 
 Sweet Arrows مجانية وتحتوي على إعلانات. لا توجد مشتريات داخل التطبيق: كل شيء تكسبه باللعب.
 ```
@@ -1241,7 +1246,7 @@ Sweet Arrows एक मज़ेदार पज़ल गेम है, थो�
 • Game Center के साथ लीडरबोर्ड और उपलब्धियाँ
 • गेम तेज़ होने के साथ और जोशीला होता संगीत
 • कलर-ब्लाइंड मोड, और साउंड, संगीत व वाइब्रेशन अलग-अलग चालू या बंद
-• iPhone और iPad पर, 19 भाषाओं में
+• iPhone और iPad पर, 34 भाषाओं में
 
 Sweet Arrows मुफ़्त है और इसमें विज्ञापन हैं। कोई इन-ऐप ख़रीदारी नहीं: सब कुछ खेलकर कमाओ।
 ```
@@ -1316,7 +1321,7 @@ DAN LAGI
 • Papan peringkat dan pencapaian lewat Game Center
 • Musik yang makin seru saat permainan makin cepat
 • Mode buta warna, serta suara, musik, dan getaran bisa diatur terpisah
-• Main di iPhone dan iPad, dalam 19 bahasa
+• Main di iPhone dan iPad, dalam 34 bahasa
 
 Sweet Arrows gratis dan berisi iklan. Tidak ada pembelian dalam aplikasi: semuanya kamu dapat dengan bermain.
 ```
@@ -1391,7 +1396,7 @@ Sweet Arrows คือเกมพัซเซิลแสนสดใส เล
 • กระดานผู้นำและความสำเร็จผ่าน Game Center
 • เพลงที่ยิ่งคึกคักเมื่อเกมเร็วขึ้น
 • โหมดตาบอดสี และเปิดปิดเสียง เพลง และการสั่นแยกกันได้
-• เล่นได้บน iPhone และ iPad ใน 19 ภาษา
+• เล่นได้บน iPhone และ iPad ใน 34 ภาษา
 
 Sweet Arrows เล่นฟรีและมีโฆษณา ไม่มีการซื้อในแอป: ทุกอย่างได้มาจากการเล่น
 ```
@@ -1466,7 +1471,7 @@ VÀ CÒN NỮA
 • Bảng xếp hạng và thành tích qua Game Center
 • Âm nhạc sôi động hơn khi trò chơi tăng tốc
 • Chế độ mù màu, cùng âm thanh, nhạc và rung bật tắt riêng
-• Chơi trên iPhone và iPad, với 19 ngôn ngữ
+• Chơi trên iPhone và iPad, với 34 ngôn ngữ
 
 Sweet Arrows miễn phí và có quảng cáo. Không có mua hàng trong ứng dụng: mọi thứ đều có được nhờ chơi.
 ```
@@ -1578,16 +1583,16 @@ https://thomdewit05-design.github.io/Sweet-Arrows/
 Sweet Arrows
 ```
 
-**Subtitel (Subtitle)** (31/30)
+**Subtitel (Subtitle)** (29/30)
 ```
-Klepni, posuň, rozbij sladkosti
+Klepni, posuň, rozbij bonbony
 ```
 
 *Versie 1.0.1 (iOS-app → 1.0.1)*
 
-**Promotietekst (Promotional Text)** (156/170)
+**Promotietekst (Promotional Text)** (154/170)
 ```
-Jedno klepnutí, jeden skluz, jedno sladké PRASK! Seřaď 3 bonbony, než se plocha zaplní. Zdarma, hraje se i offline a pořádně návyková. Překonáš svůj rekord?
+Jedno klepnutí, jeden skluz, jedno sladké PRASK! Seřaď 3 bonbony, než se plocha zaplní. Zdarma, hratelné offline a pořádně návykové. Překonáš svůj rekord?
 ```
 
 **Beschrijving (Description)** (1326/4000)
@@ -1621,9 +1626,9 @@ A K TOMU
 Sweet Arrows je zdarma a obsahuje reklamy. Nejsou tu žádné nákupy v aplikaci: všechno získáš hraním.
 ```
 
-**Trefwoorden (Keywords)** (93/100)
+**Trefwoorden (Keywords)** (95/100)
 ```
-hlavolam,bonbony,logická hra,tři v řadě,match 3,šipky,puzzle,kombo,offline,rekord,relax,mozek
+hlavolam,sladkosti,logická hra,tři v řadě,match 3,šipky,puzzle,kombo,offline,rekord,relax,mozek
 ```
 
 **Support-URL (Support URL)**
@@ -1660,9 +1665,9 @@ Sweet Arrows
 
 *Versie 1.0.1 (iOS-app → 1.0.1)*
 
-**Promotietekst (Promotional Text)** (158/170)
+**Promotietekst (Promotional Text)** (157/170)
 ```
-Jedno ťuknutie, jeden šmyk, jedno sladké PRASK! Zoraď 3 cukríky, kým sa plocha nezaplní. Zadarmo, hrá sa aj offline a poriadne návyková. Prekonáš svoj rekord?
+Jedno ťuknutie, jeden šmyk, jedno sladké PRASK! Zoraď 3 cukríky, kým sa plocha nezaplní. Zadarmo, hrateľné offline a poriadne návykové. Prekonáš svoj rekord?
 ```
 
 **Beschrijving (Description)** (1341/4000)
@@ -2239,5 +2244,380 @@ https://thomdewit05-design.github.io/Sweet-Arrows/
 **Nieuw in deze versie (What's New in This Version)**
 ```
 Most már iPaden is! Plusz apró javítások: az érmék mostantól helyesen látszanak a boltban és a napi ajándéknál, és az app megbízhatóbban tölti be a reklámokat.
+```
+
+
+---
+
+## Grieks (el)
+
+*App-informatie (App Information)*
+
+**Naam (Name)** (12/30)
+```
+Sweet Arrows
+```
+
+**Subtitel (Subtitle)** (26/30)
+```
+Πάτα, γλίστρα, σκάσε γλυκά
+```
+
+*Versie 1.0.1 (iOS-app → 1.0.1)*
+
+**Promotietekst (Promotional Text)** (162/170)
+```
+Ένα πάτημα, μια γλιστριά, ένα γλυκό ΠΟΠ! Βάλε 3 καραμέλες στη σειρά πριν γεμίσει το ταμπλό. Δωρεάν, παίζεται χωρίς ίντερνετ και δεν το αφήνεις. Σπας το ρεκόρ σου;
+```
+
+**Beschrijving (Description)** (1543/4000)
+```
+Έχεις ένα λεπτό; Τότε έχεις χρόνο για άλλον έναν γύρο!
+
+Πάτα μια καραμέλα και γλιστράει προς την κατεύθυνση του βέλους της, μέχρι να χτυπήσει κάπου. Βάλε 3 ή περισσότερες ίδιου χρώματος στη σειρά και σκάνε με ένα γλυκό τραγάνισμα. Ακούγεται εύκολο; Νέες καραμέλες έρχονται συνέχεια, όλο και πιο γρήγορα. Όταν γεμίσει το ταμπλό, ο γύρος τελειώνει.
+
+Το Sweet Arrows είναι ένα χαρούμενο παιχνίδι γρίφων για ένα γρήγορο διάλειμμα ή για ολόκληρο το βράδυ. Ένα δάχτυλο, σύντομοι γύροι και πάντα εκείνο το ρεκόρ που θέλεις να σπάσεις.
+
+ΠΩΣ ΠΑΙΖΕΤΑΙ
+• Πάτα για να γλιστρήσει μια καραμέλα: πηγαίνει όσο πιο μακριά μπορεί
+• Κόλλησες; Πάτα ξανά και το βέλος της γυρίζει
+• 3, 4 ή 5 στη σειρά: όσο μεγαλύτερη η σειρά, τόσο περισσότεροι πόντοι
+• Σκάσε γρήγορα τη μία μετά την άλλη για κόμπο και μια έκρηξη από εφέ
+• Βόμβες, καραμέλες ουράνιο τόξο και πέτρες κάνουν κάθε γύρο διαφορετικό
+
+ΚΑΤΙ ΝΕΟ ΚΑΘΕ ΜΕΡΑ
+• Τρεις ημερήσιες αποστολές με δώρο μπόνους
+• Ημερήσιο δώρο που μεγαλώνει όσο περισσότερες συνεχόμενες μέρες παίζεις
+• Κράτα το σερί σου και ανέβα επίπεδο για νομίσματα και νέα φόντα
+
+ΚΑΙ ΑΚΟΜΑ
+• Ενισχύσεις: υπόδειξη, σφυρί και αργή κίνηση
+• Κέρδισε νομίσματα παίζοντας και ξόδεψέ τα σε νέα στυλ καραμέλας, πάγκους και φόντα
+• Κατάταξη και επιτεύγματα με το Game Center
+• Μουσική που ζωντανεύει όσο επιταχύνει το παιχνίδι
+• Λειτουργία αχρωματοψίας, και ήχος, μουσική και δόνηση ξεχωριστά
+• Παίξε σε iPhone και iPad, σε 34 γλώσσες
+
+Το Sweet Arrows είναι δωρεάν και περιέχει διαφημίσεις. Δεν υπάρχουν αγορές εντός εφαρμογής: όλα τα κερδίζεις παίζοντας.
+```
+
+**Trefwoorden (Keywords)** (91/100)
+```
+γρίφοι,παζλ,καραμέλες,match 3,3 στη σειρά,αντιστοίχιση,βέλη,λογική,κόμπο,offline,χαλαρωτικό
+```
+
+**Support-URL (Support URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Marketing-URL (Marketing URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Nieuw in deze versie (What's New in This Version)**
+```
+Τώρα και στο iPad! Και μικρές βελτιώσεις: τα νομίσματα εμφανίζονται σωστά στο κατάστημα και στο ημερήσιο δώρο, και οι διαφημίσεις φορτώνουν πιο αξιόπιστα.
+```
+
+
+---
+
+## Hebreeuws (he)
+
+*App-informatie (App Information)*
+
+**Naam (Name)** (12/30)
+```
+Sweet Arrows
+```
+
+**Subtitel (Subtitle)** (27/30)
+```
+הקישו, החליקו, פוצצו ממתקים
+```
+
+*Versie 1.0.1 (iOS-app → 1.0.1)*
+
+**Promotietekst (Promotional Text)** (138/170)
+```
+הקשה אחת, החלקה אחת ופיצוץ מתוק! סדרו 3 סוכריות בשורה לפני שהלוח מתמלא. חינם, עובד בלי אינטרנט וממש קשה להפסיק. תצליחו לשבור את השיא שלכם?
+```
+
+**Beschrijving (Description)** (1139/4000)
+```
+יש לכם דקה? אז יש לכם זמן לעוד סיבוב!
+
+הקישו על סוכרייה והיא מחליקה לכיוון החץ שלה עד שהיא נתקלת במשהו. סדרו 3 או יותר באותו צבע והן מתפוצצות בקראנץ' מתוק. נשמע קל? סוכריות חדשות ממשיכות להגיע, מהר יותר ויותר. כשהלוח מתמלא, הסיבוב נגמר.
+
+Sweet Arrows הוא משחק פאזל עליז להפסקה קצרה או לערב שלם. אצבע אחת, סיבובים קצרים, ותמיד השיא הזה שעוד רוצים לשבור.
+
+איך משחקים
+• הקישו כדי להחליק סוכרייה: היא מגיעה הכי רחוק שאפשר
+• נתקעתם? הקישו שוב והחץ שלה מסתובב
+• 3, 4 או 5 בשורה: ככל שהשורה ארוכה יותר, יותר נקודות
+• פוצצו ברצף מהיר בשביל קומבו וחגיגה של אפקטים
+• פצצות, סוכריות קשת ואבנים הופכות כל סיבוב לשונה
+
+משהו חדש כל יום
+• שלוש משימות יומיות עם מתנת בונוס
+• פרס יומי שגדל ככל שמשחקים יותר ימים ברצף
+• שמרו על הרצף ועלו רמה כדי לקבל מטבעות ורקעים חדשים
+
+ועוד
+• בוסטרים: רמז, פטיש והילוך איטי
+• הרוויחו מטבעות במשחק והוציאו אותם על סגנונות סוכריות, דלפקים ורקעים חדשים
+• טבלת מובילים והישגים עם Game Center
+• מוזיקה שנעשית תוססת יותר ככל שהמשחק מאיץ
+• מצב עיוורון צבעים, וצליל, מוזיקה ורטט שאפשר להפעיל ולכבות בנפרד
+• שחקו ב-iPhone וב-iPad, ב-34 שפות
+
+Sweet Arrows הוא חינמי ומכיל פרסומות. אין רכישות בתוך האפליקציה: את הכול מרוויחים במשחק.
+```
+
+**Trefwoorden (Keywords)** (85/100)
+```
+פאזל,סוכריות,התאמה,שלוש בשורה,חיצים,חשיבה,היגיון,קומבו,אופליין,רגוע,התאמה 3,לוח,קזואל
+```
+
+**Support-URL (Support URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Marketing-URL (Marketing URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Nieuw in deze versie (What's New in This Version)**
+```
+עכשיו גם ב-iPad! ועוד שיפורים קטנים: המטבעות מוצגים כראוי בחנות ובפרס היומי, והפרסומות נטענות בצורה אמינה יותר.
+```
+
+
+---
+
+## Maleis (ms)
+
+*App-informatie (App Information)*
+
+**Naam (Name)** (12/30)
+```
+Sweet Arrows
+```
+
+**Subtitel (Subtitle)** (24/30)
+```
+Ketik, gelongsor, letup!
+```
+
+*Versie 1.0.1 (iOS-app → 1.0.1)*
+
+**Promotietekst (Promotional Text)** (165/170)
+```
+Satu ketik, satu gelongsor, satu POP yang manis! Susun 3 gula-gula sebelum papan penuh. Percuma, boleh main luar talian dan susah nak berhenti. Mampu pecahkan rekod?
+```
+
+**Beschrijving (Description)** (1576/4000)
+```
+Ada seminit? Maknanya ada masa untuk satu pusingan lagi!
+
+Ketik gula-gula dan ia menggelongsor ke arah anak panahnya sehingga terlanggar sesuatu. Susun 3 atau lebih yang sama warna dan ia meletup dengan bunyi rangup yang manis. Nampak mudah? Gula-gula baharu terus datang, makin lama makin laju. Apabila papan penuh, pusingan tamat.
+
+Sweet Arrows ialah permainan teka-teki yang ceria untuk rehat sekejap atau sepanjang malam. Satu jari, pusingan pendek, dan sentiasa ada rekod yang anda mahu pecahkan.
+
+CARA BERMAIN
+• Ketik untuk menggelongsorkan gula-gula: ia pergi sejauh yang boleh
+• Tersekat? Ketik lagi dan anak panahnya berpusing
+• 3, 4 atau 5 sebaris: lagi panjang barisan, lagi banyak mata
+• Letupkan dengan pantas berturut-turut untuk kombo dan kesan yang meriah
+• Bom, gula-gula pelangi dan batu menjadikan setiap pusingan berbeza
+
+SESUATU YANG BAHARU SETIAP HARI
+• Tiga misi harian dengan hadiah bonus
+• Ganjaran harian yang makin besar apabila anda main berhari-hari berturut-turut
+• Kekalkan rentetan anda dan naik tahap untuk syiling dan latar baharu
+
+DAN LAGI
+• Penggalak: petunjuk, tukul dan gerak perlahan
+• Kumpul syiling dengan bermain dan belanjakan pada gaya gula-gula, kaunter dan latar baharu
+• Papan pendahulu dan pencapaian dengan Game Center
+• Muzik yang makin rancak apabila permainan makin laju
+• Mod buta warna, serta bunyi, muzik dan getaran yang boleh dihidupkan atau dimatikan berasingan
+• Main di iPhone dan iPad, dalam 34 bahasa
+
+Sweet Arrows adalah percuma dan mengandungi iklan. Tiada pembelian dalam apl: semuanya diperoleh dengan bermain.
+```
+
+**Trefwoorden (Keywords)** (94/100)
+```
+teka-teki,puzzle,gula-gula,match 3,padan,anak panah,kasual,otak,kombo,logik,luar talian,santai
+```
+
+**Support-URL (Support URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Marketing-URL (Marketing URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Nieuw in deze versie (What's New in This Version)**
+```
+Kini di iPad juga! Serta penambahbaikan kecil: syiling kini dipaparkan dengan betul di kedai dan ganjaran harian, dan iklan dimuatkan dengan lebih stabil.
+```
+
+
+---
+
+## Catalaans (ca)
+
+*App-informatie (App Information)*
+
+**Naam (Name)** (12/30)
+```
+Sweet Arrows
+```
+
+**Subtitel (Subtitle)** (29/30)
+```
+Toca, llisca i rebenta dolços
+```
+
+*Versie 1.0.1 (iOS-app → 1.0.1)*
+
+**Promotietekst (Promotional Text)** (167/170)
+```
+Un toc, un lliscament, un POP dolç! Posa 3 llaminadures en línia abans que s'ompli el tauler. Gratis, sense connexió i molt difícil de deixar. Superaràs el teu rècord?
+```
+
+**Beschrijving (Description)** (1439/4000)
+```
+Tens un minut? Doncs tens temps per a una partida més!
+
+Toca una llaminadura i llisca cap on apunta la seva fletxa fins que xoca amb alguna cosa. Posa'n 3 o més del mateix color en línia i rebenten amb un cruixit dolç. Sembla fàcil? No paren d'arribar llaminadures noves, cada vegada més de pressa. Quan el tauler s'omple, s'acaba la partida.
+
+Sweet Arrows és un joc de trencaclosques alegre per a una pausa curta o per a tot un vespre. Un dit, partides curtes i sempre aquell rècord que encara vols superar.
+
+COM ES JUGA
+• Toca per fer lliscar una llaminadura: arriba tan lluny com pot
+• Encallat? Torna a tocar i la fletxa gira
+• 3, 4 o 5 en línia: com més llarga la línia, més punts
+• Rebenta'n seguides per fer combos i una eufòria d'efectes
+• Bombes, llaminadures arc de Sant Martí i pedres fan cada partida diferent
+
+ALGUNA COSA NOVA CADA DIA
+• Tres missions diàries amb un regal extra
+• Un premi diari que creix com més dies seguits jugues
+• Mantén la ratxa i puja de nivell per guanyar monedes i fons nous
+
+I A MÉS
+• Potenciadors: pista, martell i càmera lenta
+• Guanya monedes jugant i gasta-les en estils de llaminadura, taulells i fons nous
+• Classificació i assoliments amb Game Center
+• Música que s'anima a mesura que el joc s'accelera
+• Mode daltònic, i so, música i vibració per separat
+• Juga a l'iPhone i a l'iPad, en 34 idiomes
+
+Sweet Arrows és gratuït i conté anuncis. No hi ha compres dins l'app: tot es guanya jugant.
+```
+
+**Trefwoorden (Keywords)** (98/100)
+```
+trencaclosques,llaminadures,caramels,match 3,tres en ratlla,fletxes,casual,lògica,combo,ment,puzle
+```
+
+**Support-URL (Support URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Marketing-URL (Marketing URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Nieuw in deze versie (What's New in This Version)**
+```
+Ara també a l'iPad! I petites millores: les monedes es veuen bé a la botiga i al premi diari, i els anuncis es carreguen de manera més fiable.
+```
+
+
+---
+
+## Portugees (Portugal) (pt-PT)
+
+*App-informatie (App Information)*
+
+**Naam (Name)** (12/30)
+```
+Sweet Arrows
+```
+
+**Subtitel (Subtitle)** (29/30)
+```
+Toca, desliza e rebenta doces
+```
+
+*Versie 1.0.1 (iOS-app → 1.0.1)*
+
+**Promotietekst (Promotional Text)** (165/170)
+```
+Um toque, um deslize, um POP docinho! Alinha 3 doces antes que o tabuleiro fique cheio. Grátis, joga-se offline e é difícil de largar. Consegues bater o teu recorde?
+```
+
+**Beschrijving (Description)** (1439/4000)
+```
+Tens um minuto? Então tens tempo para mais uma partida!
+
+Toca num doce e ele desliza na direção da seta até bater em alguma coisa. Alinha 3 ou mais da mesma cor e rebentam com um estalido doce. Parece fácil? Não param de chegar doces novos, cada vez mais depressa. Quando o tabuleiro fica cheio, a partida acaba.
+
+Sweet Arrows é um jogo de puzzle bem-disposto para uma pausa rápida ou um serão inteiro. Um dedo, partidas curtas e sempre aquele recorde que ainda queres bater.
+
+COMO SE JOGA
+• Toca para deslizar um doce: vai o mais longe que conseguir
+• Encravado? Toca outra vez e a seta roda
+• 3, 4 ou 5 em linha: quanto maior a linha, mais pontos
+• Rebenta doces seguidos para fazeres combos e uma euforia de efeitos
+• Bombas, doces arco-íris e pedras tornam cada partida diferente
+
+ALGO NOVO TODOS OS DIAS
+• Três missões diárias com um presente bónus
+• Um prémio diário que cresce quanto mais dias seguidos jogares
+• Mantém a tua sequência e sobe de nível para ganhares moedas e cenários novos
+
+E AINDA
+• Potenciadores: pista, martelo e câmara lenta
+• Ganha moedas a jogar e gasta-as em estilos de doce, balcões e cenários novos
+• Classificações e conquistas com o Game Center
+• Música que fica mais animada à medida que o jogo acelera
+• Modo daltónico, e som, música e vibração ligados ou desligados à parte
+• Joga no iPhone e no iPad, em 34 idiomas
+
+Sweet Arrows é grátis e contém anúncios. Não há compras na app: ganhas tudo a jogar.
+```
+
+**Trefwoorden (Keywords)** (98/100)
+```
+puzzle,quebra-cabeças,rebuçados,match 3,três em linha,setas,casual,raciocínio,combo,lógica,offline
+```
+
+**Support-URL (Support URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Marketing-URL (Marketing URL)**
+```
+https://thomdewit05-design.github.io/Sweet-Arrows/
+```
+
+**Nieuw in deze versie (What's New in This Version)**
+```
+Agora também no iPad! E pequenas melhorias: as moedas aparecem corretamente na loja e no prémio diário, e os anúncios carregam de forma mais fiável.
 ```
 

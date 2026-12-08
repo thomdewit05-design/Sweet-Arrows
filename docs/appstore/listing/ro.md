@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Romanian (ro)
+# Sweet Arrows — App Store-tekst: Roemeens (ro)
 
-In App Store Connect: taal **Romanian**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Roemeens**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

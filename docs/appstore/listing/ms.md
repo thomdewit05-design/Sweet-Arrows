@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Malay (ms)
+# Sweet Arrows — App Store-tekst: Maleis (ms)
 
-In App Store Connect: taal **Malay**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Maleis**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```

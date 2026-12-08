@@ -1,6 +1,6 @@
-# Sweet Arrows — App Store-tekst: Croatian (hr)
+# Sweet Arrows — App Store-tekst: Kroatisch (hr)
 
-In App Store Connect: taal **Croatian**. Kopieer elk blok naar het veld met dezelfde naam.
+In App Store Connect: taal **Kroatisch**. Kopieer elk blok naar het veld met dezelfde naam.
 
 **Naam** (max. 30)
 ```
