@@ -40,9 +40,13 @@ final class SweetArrowsUITests: XCTestCase {
         // Back to the top of the lazy list; its texts have switched to Dutch at once.
         let system = app.buttons["language-system"]
         for _ in 0..<8 where !system.isHittable { app.swipeDown() }
-        XCTAssertTrue(app.staticTexts["Systeemtaal"].waitForExistence(timeout: 5))
+        // A button's texts are part of its label, not separate static texts.
+        add(XCTAttachment(screenshot: app.screenshot()))
+        XCTAssertTrue(system.label.contains("Systeemtaal"), "label: \(system.label)")
         system.tap()
-        XCTAssertTrue(app.staticTexts["System language"].waitForExistence(timeout: 5))
+        let english = NSPredicate(format: "label CONTAINS 'System language'")
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation(for: english, evaluatedWith: system)], timeout: 5), .completed,
+                       "label: \(system.label)")
     }
 
     /// Screenshots of the main screens, attached to the test report (handy for checking layouts
