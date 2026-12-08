@@ -37,10 +37,10 @@ final class SweetArrowsUITests: XCTestCase {
         let dutch = app.buttons["language-nl"]
         for _ in 0..<8 where !dutch.isHittable { app.swipeUp() }
         dutch.tap()
-        // The texts in the list switch at once (the navigation bar keeps its accessibility name).
-        XCTAssertTrue(app.staticTexts["Systeemtaal"].waitForExistence(timeout: 5))
+        // Back to the top of the lazy list; its texts have switched to Dutch at once.
         let system = app.buttons["language-system"]
         for _ in 0..<8 where !system.isHittable { app.swipeDown() }
+        XCTAssertTrue(app.staticTexts["Systeemtaal"].waitForExistence(timeout: 5))
         system.tap()
         XCTAssertTrue(app.staticTexts["System language"].waitForExistence(timeout: 5))
     }
