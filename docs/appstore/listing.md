@@ -1,6 +1,6 @@
 # App Store-teksten — Sweet Arrows
 
-**Alle 19 talen** staan in `docs/appstore/listing/<taal>.md` (naam, subtitel, promotietekst, beschrijving,
+**Alle 34 talen** staan in `docs/appstore/listing/<taal>.md` (naam, subtitel, promotietekst, beschrijving,
 trefwoorden, nieuw in 1.0.1). Ze zitten ook als "App Store-tekst.txt" in de map van elke taal in de screenshot-ZIP
 (workflow "App Store screenshots" → artifact `appstore-screenshots`).
 Hieronder staan de algemene instellingen en de oorspronkelijke Nederlandse en Engelse teksten van versie 1.0.
@@ -87,7 +87,7 @@ EN VERDER
 • Ranglijst en prestaties via Game Center
 • Muziek die vrolijker wordt naarmate het spel sneller gaat
 • Kleurenblindstand, en geluid, muziek en trillingen apart aan of uit
-• In 19 talen
+• In 34 talen
 
 Sweet Arrows is gratis en bevat advertenties. Er zijn geen in-app-aankopen: alles verdien je door te spelen.
 ```
@@ -149,7 +149,7 @@ AND MORE
 • Leaderboard and achievements with Game Center
 • Music that gets livelier as the game speeds up
 • Color-blind mode, and sound, music and vibration each on or off
-• In 19 languages
+• In 34 languages
 
 Sweet Arrows is free and contains ads. There are no in-app purchases: you earn everything by playing.
 ```

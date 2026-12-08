@@ -5,7 +5,7 @@ Het spel verdient alleen aan advertenties, dus elke speler die gratis binnenkomt
 ## 1. App Store-pagina afmaken (eenmalig, 15 minuten)
 - **Preview-video** uploaden bij iPhone en iPad (map "App Store preview" in de ZIP "promo-videos").
   Een video speelt vanzelf af in de zoekresultaten en zorgt dat meer mensen op "Download" tikken.
-- Screenshots en zoekresultaat-afbeelding uit de ZIP "appstore-screenshots", in alle 19 talen.
+- Screenshots en zoekresultaat-afbeelding uit de ZIP "appstore-screenshots", in alle 34 talen.
 - Website: de knop zegt nog "Coming soon". Stuur me de App Store-link van de app, dan zet ik daar een echte
   download-knop neer en laat ik de deelknop in de app direct naar de App Store wijzen.
 
@@ -28,7 +28,7 @@ Post eerlijk als maker. Voorbeeld voor r/iosgaming (Engels):
 >
 > Hi all! I've been building this on my own for a while. You tap a candy, it slides in the direction of its arrow
 > until it hits something, and three of a color in a row pop. New candies keep coming, so it gets faster and faster.
-> No in-app purchases, works offline, 19 languages. I'd love honest feedback on the difficulty curve!
+> No in-app purchases, works offline, 34 languages. I'd love honest feedback on the difficulty curve!
 > [App Store-link]
 
 Ook geschikt: r/puzzlegames, r/AppHookup (alleen op de dag van een update) en r/indiegaming.

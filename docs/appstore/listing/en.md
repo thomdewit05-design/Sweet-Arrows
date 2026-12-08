@@ -43,7 +43,7 @@ AND MORE
 • Leaderboard and achievements with Game Center
 • Music that gets livelier as the game speeds up
 • Color-blind mode, and sound, music and vibration each on or off
-• Play on iPhone and iPad, in 19 languages
+• Play on iPhone and iPad, in 34 languages
 
 Sweet Arrows is free and contains ads. There are no in-app purchases: you earn everything by playing.
 ```

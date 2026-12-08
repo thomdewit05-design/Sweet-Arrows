@@ -27,7 +27,9 @@ NAMES = {
     "en": "English", "nl": "Nederlands", "de": "Deutsch", "fr": "Français", "es": "Español",
     "it": "Italiano", "pt-BR": "Português (Brasil)", "pl": "Polski", "tr": "Türkçe", "ru": "Русский",
     "ja": "日本語", "ko": "한국어", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", "ar": "العربية",
-    "hi": "हिन्दी", "id": "Bahasa Indonesia", "th": "ไทย", "vi": "Tiếng Việt",
+    "hi": "हिन्दी", "id": "Bahasa Indonesia", "th": "ไทย", "vi": "Tiếng Việt", "uk": "Українська", "cs": "Čeština",
+    "sk": "Slovenčina", "hr": "Hrvatski", "ro": "Română", "sv": "Svenska", "da": "Dansk", "nb": "Norsk", "fi": "Suomi",
+    "hu": "Magyar", "el": "Ελληνικά", "he": "עברית", "ms": "Bahasa Melayu", "ca": "Català", "pt-PT": "Português (Portugal)",
 }
 # (suffix of the framed folder, folder name in the ZIP, exact size)
 DEVICES = [

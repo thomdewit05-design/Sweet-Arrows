@@ -21,7 +21,9 @@ final class ScreenshotTests: XCTestCase {
         "en": "en_US", "nl": "nl_NL", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "it": "it_IT",
         "pt-BR": "pt_BR", "pl": "pl_PL", "tr": "tr_TR", "ru": "ru_RU", "ja": "ja_JP", "ko": "ko_KR",
         "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "ar": "ar_SA", "hi": "hi_IN", "id": "id_ID",
-        "th": "th_TH", "vi": "vi_VN",
+        "th": "th_TH", "vi": "vi_VN", "uk": "uk_UA", "cs": "cs_CZ", "sk": "sk_SK", "hr": "hr_HR", "ro": "ro_RO",
+        "sv": "sv_SE", "da": "da_DK", "nb": "nb_NO", "fi": "fi_FI", "hu": "hu_HU", "el": "el_GR", "he": "he_IL",
+        "ms": "ms_MY", "ca": "ca_ES", "pt-PT": "pt_PT",
     ]
 
     /// The workflow picks the languages with SCREENSHOT_LANGUAGES ("de fr ja"); all of them when unset.

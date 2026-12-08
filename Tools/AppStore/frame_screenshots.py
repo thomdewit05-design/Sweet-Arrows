@@ -63,13 +63,14 @@ SCRIPT_FONTS = {
     "ar": ("NotoSansArabic-Bold.ttf", "NotoSansArabic-Regular.ttf", 0),
     "hi": ("NotoSansDevanagari-Bold.ttf", "NotoSansDevanagari-Regular.ttf", 0),
     "th": ("NotoSansThai-Bold.ttf", "NotoSansThai-Regular.ttf", 0),
+    "he": ("NotoSansHebrew-Bold.ttf", "NotoSansHebrew-Regular.ttf", 0),
 }
 LATIN_FALLBACK = ("NotoSans-Bold.ttf", "NotoSans-Regular.ttf", 0)
 FREDOKA = (os.path.join(FONTS, "Fredoka-Bold.ttf"), os.path.join(FONTS, "Fredoka-Medium.ttf"), 0)
 # Scripts written without spaces between words: wrap them between characters.
 CHAR_WRAP = {"ja", "zh-Hans", "zh-Hant"}
 NO_LINE_START = set("。、，．！？」』）：；…ー")
-LANGUAGE_TAGS = {"zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "pt-BR": "pt"}
+LANGUAGE_TAGS = {"zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "pt-BR": "pt", "pt-PT": "pt"}
 
 
 def find_font(name):
@@ -111,8 +112,8 @@ class Typesetter:
     def __init__(self, lang, texts):
         self.lang = lang
         self.bold, self.medium, self.index = fonts_for(lang, texts)
-        self.rtl = lang == "ar"
-        if lang in ("ar", "hi", "th") and not RAQM:
+        self.rtl = lang in ("ar", "he")
+        if lang in ("ar", "he", "hi", "th") and not RAQM:
             raise SystemExit(f"{lang} needs Pillow with raqm (apt install libraqm0).")
         self.options = {}
         if RAQM:
@@ -286,7 +287,7 @@ def search_banner(lang, raw_dir, subtitle):
         layer_draw.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, rnd.randint(16, 36)))
     image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(2)))
 
-    rtl = lang == "ar"
+    rtl = lang in ("ar", "he")
     text_w = 1400
     text_x = w - 160 - text_w if rtl else 160
     phones_center = 1150 if rtl else w - 1150

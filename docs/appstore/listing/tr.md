@@ -43,7 +43,7 @@ DAHASI
 • Game Center ile skor tablosu ve başarılar
 • Oyun hızlandıkça coşan müzik
 • Renk körlüğü modu; ses, müzik ve titreşim ayrı ayrı açılıp kapanır
-• iPhone ve iPad'de, 19 dilde oyna
+• iPhone ve iPad'de, 34 dilde oyna
 
 Sweet Arrows ücretsizdir ve reklam içerir. Uygulama içi satın alma yoktur: her şeyi oynayarak kazanırsın.
 ```

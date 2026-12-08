@@ -43,7 +43,7 @@ Sweet Arrows 是一款欢乐的益智游戏，适合碎片时间，也适合玩�
 • Game Center 排行榜和成就
 • 游戏越快，音乐越欢快
 • 色盲模式，音效、音乐和振动可分别开关
-• 支持 iPhone 和 iPad，19 种语言
+• 支持 iPhone 和 iPad，34 种语言
 
 Sweet Arrows 免费游玩，含有广告。没有任何 App 内购买：一切都靠玩游戏获得。
 ```

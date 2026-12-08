@@ -1,14 +1,14 @@
 name: App Store screenshots
 
 # Makes the App Store screenshots in every language of the App Store page, on the largest iPhone and iPad
-# simulators, from the demo account. Four jobs shoot in parallel (2 devices x 2 language groups); the last
+# simulators, from the demo account. Eight jobs shoot in parallel (2 devices x 4 language groups); the last
 # job adds the headlines (Tools/AppStore/frame_screenshots.py) and uploads one ZIP with a folder per
 # language ("appstore-screenshots"), plus contact sheets committed to docs/appstore/preview.
 on:
   workflow_dispatch:
     inputs:
       languages:
-        description: 'Languages, e.g. "de fr ja" (empty = all 19)'
+        description: 'Languages, e.g. "de fr ja" (empty = all 34)'
         required: false
         default: ""
   push:
@@ -32,6 +32,8 @@ jobs:
         group:
           - "en nl de fr es it pt-BR pl tr ru"
           - "ja ko zh-Hans zh-Hant ar hi id th vi"
+          - "uk cs sk hr ro sv da nb"
+          - "fi hu el he ms ca pt-PT"
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode

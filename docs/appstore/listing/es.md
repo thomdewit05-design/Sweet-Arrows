@@ -43,7 +43,7 @@ Y ADEMÁS
 • Clasificación y logros con Game Center
 • Música que se anima a medida que el juego acelera
 • Modo para daltónicos, y sonido, música y vibración por separado
-• Juega en iPhone y iPad, en 19 idiomas
+• Juega en iPhone y iPad, en 34 idiomas
 
 Sweet Arrows es gratis y contiene anuncios. No hay compras dentro de la app: todo se gana jugando.
 ```

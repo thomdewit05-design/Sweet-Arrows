@@ -67,7 +67,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, nl, de, fr, es, pt-BR, tr, id, zh-Hans, zh-Hant, ja, ko, ru, ar, hi, it, pl, vi, th]
+        CFBundleLocalizations: [en, nl, de, fr, es, pt-BR, tr, id, zh-Hans, zh-Hant, ja, ko, ru, ar, hi, it, pl, vi, th,
+                                uk, cs, sk, hr, ro, sv, da, nb, fi, hu, el, he, ms, ca, pt-PT]
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.puzzle-games
         UILaunchScreen:

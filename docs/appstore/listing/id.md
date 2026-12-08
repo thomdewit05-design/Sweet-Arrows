@@ -43,7 +43,7 @@ DAN LAGI
 • Papan peringkat dan pencapaian lewat Game Center
 • Musik yang makin seru saat permainan makin cepat
 • Mode buta warna, serta suara, musik, dan getaran bisa diatur terpisah
-• Main di iPhone dan iPad, dalam 19 bahasa
+• Main di iPhone dan iPad, dalam 34 bahasa
 
 Sweet Arrows gratis dan berisi iklan. Tidak ada pembelian dalam aplikasi: semuanya kamu dapat dengan bermain.
 ```

@@ -43,7 +43,7 @@ VÀ CÒN NỮA
 • Bảng xếp hạng và thành tích qua Game Center
 • Âm nhạc sôi động hơn khi trò chơi tăng tốc
 • Chế độ mù màu, cùng âm thanh, nhạc và rung bật tắt riêng
-• Chơi trên iPhone và iPad, với 19 ngôn ngữ
+• Chơi trên iPhone và iPad, với 34 ngôn ngữ
 
 Sweet Arrows miễn phí và có quảng cáo. Không có mua hàng trong ứng dụng: mọi thứ đều có được nhờ chơi.
 ```

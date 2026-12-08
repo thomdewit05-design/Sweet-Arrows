@@ -15,6 +15,7 @@ Run: python3 Tools/Promo/make_ad.py --out "Sweet Arrows advertentie" [--lang nl]
 Needs numpy, Pillow and ffmpeg.
 """
 import argparse
+import json
 import math
 import os
 import random
@@ -43,18 +44,113 @@ FORMATS = {
     "1x1": ("1x1 (1080x1080) Instagram Facebook feed", 1080, 1080),
     "16x9": ("16x9 (1920x1080) YouTube", 1920, 1080),
 }
-TEXT = {
-    "nl": {"name": "Nederlands", "hook": ["Tik.", "Glijd.", "Plop!"], "combos": "Maak combo's!",
-           "last": "Hoe lang hou jij het vol?", "speed": "Snelheid 5!",
-           "praise": {2: "Lekker!", 3: "Heerlijk!", 4: "Suikerfeest!"}, "combo": "Combo ×{}",
-           "features": ["100% gratis", "Speel offline", "Geen in-app-aankopen"],
-           "store": "Gratis in de App Store", "cta": "Speel nu"},
-    "en": {"name": "English", "hook": ["Tap.", "Slide.", "Pop!"], "combos": "Chain combos!",
-           "last": "How long can you last?", "speed": "Speed 5!",
-           "praise": {2: "Sweet!", 3: "Tasty!", 4: "Sugar rush!"}, "combo": "Combo ×{}",
-           "features": ["100% free", "Play offline", "No in-app purchases"],
-           "store": "Free on the App Store", "cta": "Play now"},
+XCSTRINGS = os.path.join(RES, "Localizable.xcstrings")
+GAME_WORDS = {2: "Sweet!", 3: "Tasty!", 4: "Sugar rush!", "combo": "Combo ×%lld", "speed": "Speed %lld!"}
+
+
+def load_texts():
+    """ad_texts.json, plus the praise words, combo and speed lines exactly as the game shows them."""
+    with open(os.path.join(HERE, "ad_texts.json"), encoding="utf-8") as f:
+        texts = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    with open(XCSTRINGS, encoding="utf-8") as f:
+        strings = json.load(f)["strings"]
+
+    def game(key, lang):
+        if lang == "en":
+            return key
+        return strings[key]["localizations"][lang]["stringUnit"]["value"]
+
+    for lang, t in texts.items():
+        t["praise"] = {level: game(GAME_WORDS[level], lang) for level in (2, 3, 4)}
+        t["combo"] = game(GAME_WORDS["combo"], lang).replace("%lld", "{}")
+        t["speed"] = game(GAME_WORDS["speed"], lang).replace("%lld", "5")
+        t.setdefault("joiner", " ")
+    return texts
+
+
+TEXT = load_texts()
+
+# Fredoka has no Cyrillic, Polish, Turkish or Vietnamese letters and no Asian or Arabic script.
+FONT_DIRS = ["/usr/share/fonts", "/usr/local/share/fonts", "/System/Library/Fonts", "/Library/Fonts"]
+SCRIPT_FONTS = {  # bold file, face index in a .ttc
+    "ja": ("NotoSansCJK-Bold.ttc", 0), "ko": ("NotoSansCJK-Bold.ttc", 1), "zh-Hans": ("NotoSansCJK-Bold.ttc", 2),
+    "zh-Hant": ("NotoSansCJK-Bold.ttc", 3), "ar": ("NotoSansArabic-Bold.ttf", 0),
+    "hi": ("NotoSansDevanagari-Bold.ttf", 0), "th": ("NotoSansThai-Bold.ttf", 0), "he": ("NotoSansHebrew-Bold.ttf", 0),
 }
+LATIN_FALLBACK = ("NotoSans-Bold.ttf", 0)
+LANGUAGE_TAGS = {"pt-BR": "pt"}
+LANG = {"bold": None, "semi": None, "index": 0, "opts": {}, "rtl": False, "cmap": None, "fallback": None}  # use_language
+
+
+def find_font(name):
+    import glob
+    for folder in FONT_DIRS:
+        hits = glob.glob(os.path.join(folder, "**", name), recursive=True)
+        if hits:
+            return hits[0]
+    sys.exit(f"Font {name} not found. Install fonts-noto-core and fonts-noto-cjk.")
+
+
+def use_language(lang):
+    """Picks the fonts and text direction for one language."""
+    from fontTools.ttLib import TTFont
+    t = TEXT[lang]
+    words = [t["combos"], t["last"], t["store"], t["cta"], t["combo"], t["speed"]] + t["hook"] + t["features"] \
+        + list(t["praise"].values())
+    cmap = TTFont(FONT).getBestCmap()
+    rtl = lang in ("ar", "he")
+    LANG.update(rtl=rtl, opts={}, cmap=None, fallback=None)
+    if lang not in SCRIPT_FONTS and all(ord(ch) in cmap or ch.isspace() for w in words for ch in w):
+        LANG.update(bold=FONT, semi=FONT_SEMI, index=0)
+        return
+    name, index = SCRIPT_FONTS.get(lang, LATIN_FALLBACK)
+    path = find_font(name)
+    LANG.update(bold=path, semi=path, index=index,
+                opts={"direction": "rtl" if rtl else "ltr", "language": LANGUAGE_TAGS.get(lang, lang)})
+    # Script fonts (Arabic, Hindi, Thai, Hebrew) lack Latin letters and some signs ("App Store", %, ×):
+    # those parts are drawn in Noto Sans.
+    if name != LATIN_FALLBACK[0]:
+        LANG.update(cmap=set(TTFont(path, fontNumber=index).getBestCmap()), fallback=find_font(LATIN_FALLBACK[0]))
+
+
+def font(size, semi=False, brand=False):
+    if brand:
+        return ImageFont.truetype(FONT, size)
+    return ImageFont.truetype(LANG["semi" if semi else "bold"], size, index=LANG["index"])
+
+
+def runs(text, brand=False):
+    """The text split into (part, font kind) where the language's font lacks characters; parts in visual order."""
+    if brand or not LANG["cmap"] or all(ord(ch) in LANG["cmap"] or ch.isspace() for ch in text):
+        return [(text, "brand" if brand else "main")]
+    parts = []
+    for ch in text:
+        kind = "main" if ord(ch) in LANG["cmap"] else "fallback"
+        if ch.isspace() and parts:
+            kind = parts[-1][1]
+        if parts and parts[-1][1] == kind:
+            parts[-1][0] += ch
+        else:
+            parts.append([ch, kind])
+    parts = [tuple(p) for p in parts]
+    return parts[::-1] if LANG["rtl"] else parts
+
+
+def run_font(kind, size, semi=False):
+    if kind == "fallback":
+        return ImageFont.truetype(LANG["fallback"], size), {}
+    if kind == "brand":
+        return font(size, brand=True), {}
+    return font(size, semi), LANG["opts"]
+
+
+def text_len(text, size, semi=False, brand=False):
+    total = 0
+    for part, kind in runs(text, brand):
+        f, opts = run_font(kind, size, semi)
+        total += f.getlength(part, **opts)
+    return total
+
 
 INK = (74, 44, 42)
 PINK = (255, 79, 134)
@@ -307,24 +403,34 @@ def with_alpha(img, alpha):
     return out
 
 
-def text_sprite(text, size, fill=(255, 255, 255), stroke=None, stroke_w=0, shadow=True, font=FONT):
-    f = ImageFont.truetype(font, size)
-    box = f.getbbox(text, stroke_width=stroke_w)
+def text_sprite(text, size, fill=(255, 255, 255), stroke=None, stroke_w=0, shadow=True, semi=False, brand=False):
+    """Text in the language's font (brand=True: always Fredoka, for the name and the score)."""
+    pieces = []
+    x, top, bottom = 0, 0, 0
+    for part, kind in runs(text, brand):
+        f, opts = run_font(kind, size, semi)
+        box = f.getbbox(part, stroke_width=stroke_w, anchor="ls", **opts)
+        pieces.append((part, f, opts, x - box[0]))
+        top, bottom = min(top, box[1]), max(bottom, box[3])
+        x += f.getlength(part, **opts) + (box[2] - box[0] - f.getlength(part, **opts) if len(pieces) == 1 else 0)
     pad = int(size * 0.25)
-    w, h = box[2] - box[0] + pad * 2, box[3] - box[1] + pad * 2
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    img = Image.new("RGBA", (int(x + pad * 2 + stroke_w * 2), int(bottom - top + pad * 2)), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    x, y = pad - box[0], pad - box[1]
-    if shadow:
-        d.text((x, y + size * 0.07), text, font=f, fill=(60, 20, 70, 90), stroke_width=stroke_w,
-               stroke_fill=(60, 20, 70, 90))
-    d.text((x, y), text, font=f, fill=fill, stroke_width=stroke_w, stroke_fill=stroke or fill)
+    base = pad - top
+    for layer in ("shadow", "text") if shadow else ("text",):
+        for part, f, opts, px in pieces:
+            if layer == "shadow":
+                d.text((pad + px, base + size * 0.07), part, font=f, fill=(60, 20, 70, 90), stroke_width=stroke_w,
+                       stroke_fill=(60, 20, 70, 90), anchor="ls", **opts)
+            else:
+                d.text((pad + px, base), part, font=f, fill=fill, stroke_width=stroke_w, stroke_fill=stroke or fill,
+                       anchor="ls", **opts)
     return img
 
 
-def fit_size(text, max_w, start, font=FONT, stroke_ratio=0.0):
+def fit_size(text, max_w, start, semi=False, stroke_ratio=0.0):
     size = start
-    while size > 20 and ImageFont.truetype(font, size).getlength(text) + 2 * size * stroke_ratio > max_w:
+    while size > 20 and text_len(text, size, semi) + 2 * size * stroke_ratio > max_w:
         size -= 2
     return size
 
@@ -377,6 +483,7 @@ def star4(cx, cy, r):
 class Ad:
     def __init__(self, lang, fmt):
         self.lang, self.text = lang, TEXT[lang]
+        use_language(lang)
         _, self.W, self.H = FORMATS[fmt]
         self.fmt = fmt
         W, H = self.W, self.H
@@ -500,17 +607,18 @@ class Ad:
         framed.alpha_composite(icon, (int(size * 0.1), int(size * 0.08)))
         title_size = int(unit * 0.13)
         title_letters = []
-        f = ImageFont.truetype(FONT, title_size)
+        f = font(title_size, brand=True)
         title = "Sweet Arrows"
         total = f.getlength(title)
         for i, ch in enumerate(title):
             if ch == " ":
                 continue
             x = f.getlength(title[:i]) + f.getlength(ch) / 2 - total / 2
-            title_letters.append((x, text_sprite(ch, title_size, (255, 255, 255), (106, 45, 191), int(title_size * 0.07))))
-        store_size = fit_size(self.text["store"], W * 0.86, int(unit * 0.062), FONT_SEMI)
-        store = text_sprite(self.text["store"], store_size, (255, 255, 255), font=FONT_SEMI)
-        cta_size = int(unit * 0.07)
+            title_letters.append((x, text_sprite(ch, title_size, (255, 255, 255), (106, 45, 191), int(title_size * 0.07),
+                                                 brand=True)))
+        store_size = fit_size(self.text["store"], W * 0.86, int(unit * 0.062), semi=True)
+        store = text_sprite(self.text["store"], store_size, (255, 255, 255), semi=True)
+        cta_size = fit_size(self.text["cta"], W * 0.6, int(unit * 0.07))
         cta_text = text_sprite(self.text["cta"], cta_size, PINK, shadow=False)
         cw, ch = cta_text.width + cta_size * 1.6, cta_size * 2.0
         cta = Image.new("RGBA", (int(cw), int(ch + cta_size * 0.18)), (0, 0, 0, 0))
@@ -741,8 +849,10 @@ class Ad:
                 if t - at < 0.25:
                     bump = math.sin(math.pi * (t - at) / 0.25) * 0.14
         size = int(self.cell * 0.62)
-        label = f"{value:,}".replace(",", "." if self.lang == "nl" else ",")
-        num = text_sprite(label, size, PINK, shadow=False)
+        sep = {"nl": ".", "de": ".", "es": ".", "it": ".", "pt-BR": ".", "tr": ".", "id": ".", "vi": ".",
+               "fr": " ", "ru": " ", "pl": " "}.get(self.lang, ",")
+        label = f"{value:,}".replace(",", sep)
+        num = text_sprite(label, size, PINK, shadow=False, brand=True)
         w = max(num.width + size * 0.5, size * 4.2)
         pill = rounded(w, size * 1.45, size * 0.72, (255, 255, 255, 235))
         pill.alpha_composite(num, (int((pill.width - num.width) / 2), int((pill.height - num.height) / 2)))
@@ -784,20 +894,24 @@ class Ad:
                         paste_center(canvas, spr, x - out * 60, yy, scale=ease_out_back((t - at) / 0.3, 2.2),
                                      alpha=1 - out)
             else:
-                full = " ".join(hook)
+                joiner = self.text["joiner"]
+                full = joiner.join(hook)
                 size = fit_size(full, self.head_w, self.head_size, stroke_ratio=0.06)
-                f = ImageFont.truetype(FONT, size)
-                total = f.getlength(full)
+                total = text_len(full, size)
                 for i, (word, at) in enumerate(zip(hook, times)):
                     if t >= at:
-                        prefix = " ".join(hook[:i]) + (" " if i else "")
-                        cx = x - total / 2 + f.getlength(prefix) + f.getlength(word) / 2
+                        prefix = joiner.join(hook[:i]) + (joiner if i else "")
+                        offset = text_len(prefix, size) + text_len(word, size) / 2
+                        cx = x + total / 2 - offset if LANG["rtl"] else x - total / 2 + offset
                         paste_center(canvas, self.headline(word, size), cx, y - out * 40,
                                      scale=ease_out_back((t - at) / 0.3, 2.2), alpha=1 - out)
             return
         for text, t0, t1 in ((self.text["combos"], 2.85, 6.35), (self.text["last"], 6.35, 9.45)):
             if t0 <= t < t1:
                 spr = self.headline_wrapped(text)
+                if spr.height > self.head_bottom - 20:
+                    spr = spr.resize((int(spr.width * (self.head_bottom - 20) / spr.height), self.head_bottom - 20),
+                                     Image.LANCZOS)
                 y = min(self.head_c[1], self.head_bottom - spr.height / 2)
                 k = ease_out_back((t - t0) / 0.35, 1.6)
                 out = ease_in_out((t - t1 + 0.22) / 0.22)
@@ -809,19 +923,18 @@ class Ad:
             return self.head_sprites[key]
         size = self.head_size
         words = text.split()
-        f = ImageFont.truetype(FONT, size)
-        if f.getlength(text) + size * 0.12 <= self.head_w or self.fmt == "1x1":
+        if text_len(text, size) + size * 0.12 <= self.head_w or self.fmt == "1x1" or len(words) < 2:
             size = fit_size(text, self.head_w, size, stroke_ratio=0.06)
             rows = [text]
         else:
             best = None
             for i in range(1, len(words)):
                 a, b = " ".join(words[:i]), " ".join(words[i:])
-                w = max(f.getlength(a), f.getlength(b))
+                w = max(text_len(a, size), text_len(b, size))
                 if best is None or w < best[0]:
                     best = (w, [a, b])
             rows = best[1]
-            while max(ImageFont.truetype(FONT, size).getlength(r) for r in rows) + size * 0.12 > self.head_w:
+            while max(text_len(r, size) for r in rows) + size * 0.12 > self.head_w:
                 size -= 2
             if self.fmt == "1x1":
                 size = min(size, int(self.head_size * 0.8))
@@ -841,7 +954,7 @@ class Ad:
         if key not in self.head_sprites:
             size = 120 if self.fmt == "9x16" else 104
             icon = self.end["icon"].resize((int(size * 1.2), int(size * 1.25)), Image.LANCZOS)
-            name = text_sprite("Sweet Arrows", int(size * 0.62), (255, 255, 255))
+            name = text_sprite("Sweet Arrows", int(size * 0.62), (255, 255, 255), brand=True)
             img = Image.new("RGBA", (icon.width + name.width, max(icon.height, name.height)), (0, 0, 0, 0))
             img.alpha_composite(icon, (0, (img.height - icon.height) // 2))
             img.alpha_composite(name, (icon.width - int(size * 0.05), (img.height - name.height) // 2))
@@ -875,13 +988,20 @@ class Ad:
         icons = [("H", None), ("S", None), ("C", None)]
         if "pills" not in self.head_sprites:
             pills = []
-            width = max(ImageFont.truetype(FONT, size).getlength(f) for f in self.text["features"]) + size * 3.4
+            size = min(size, fit_size(max(self.text["features"], key=lambda f: text_len(f, size)),
+                                      self.W * 0.9 - size * 3.4, size))
+            width = max(text_len(f, size) for f in self.text["features"]) + size * 3.4
             for (color, _), label in zip(icons, self.text["features"]):
                 tx = text_sprite(label, size, INK, shadow=False)
                 pill = rounded(width, size * 2.1, size * 1.05, (255, 255, 255, 250))
                 candy = self.sprite(color, None).resize((int(size * 1.9), int(size * 1.9)), Image.LANCZOS)
-                pill.alpha_composite(candy, (int(size * 0.25), int((pill.height - candy.height) / 2)))
-                pill.alpha_composite(tx, (int(size * 2.25), int((pill.height - tx.height) / 2)))
+                cy, ty = int((pill.height - candy.height) / 2), int((pill.height - tx.height) / 2)
+                if LANG["rtl"]:  # candy on the right, text right-aligned
+                    pill.alpha_composite(candy, (int(pill.width - size * 0.25 - candy.width), cy))
+                    pill.alpha_composite(tx, (int(pill.width - size * 2.25 - tx.width), ty))
+                else:
+                    pill.alpha_composite(candy, (int(size * 0.25), cy))
+                    pill.alpha_composite(tx, (int(size * 2.25), ty))
                 pills.append(pill)
             self.head_sprites["pills"] = pills
         pills = self.head_sprites["pills"]
@@ -1110,7 +1230,7 @@ def main():
         os.makedirs(args.stills, exist_ok=True)
         stills = {"dir": args.stills, "times": [1.3, 4.0, 5.8, 8.8, 11.5, 16.0]}
     for lang in langs:
-        folder = os.path.join(args.out, TEXT[lang]["name"])
+        folder = os.path.join(args.out, TEXT[lang]["folder"])
         os.makedirs(folder, exist_ok=True)
         for fmt in fmts:
             out = os.path.join(folder, f"Sweet Arrows advertentie {FORMATS[fmt][0]}.mp4")
