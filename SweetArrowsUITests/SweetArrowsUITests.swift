@@ -21,6 +21,24 @@ final class SweetArrowsUITests: XCTestCase {
         XCTAssertTrue(play.waitForExistence(timeout: 5))
     }
 
+    /// Settings > Language switches the app's language at once and back to the system language.
+    @MainActor
+    func testLanguageCanBeChangedInSettings() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+
+        let settings = app.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        app.buttons["languageRow"].tap()
+        XCTAssertTrue(app.navigationBars["Language"].waitForExistence(timeout: 5))
+        app.buttons["language-nl"].tap()
+        XCTAssertTrue(app.navigationBars["Taal"].waitForExistence(timeout: 5))
+        app.buttons["language-system"].tap()
+        XCTAssertTrue(app.navigationBars["Language"].waitForExistence(timeout: 5))
+    }
+
     /// Screenshots of the main screens, attached to the test report (handy for checking layouts
     /// on different simulators and as a start for App Store screenshots).
     @MainActor

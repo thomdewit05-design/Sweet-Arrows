@@ -97,7 +97,9 @@
   "Wooden counter": "Balcão de madeira",
   "Challenge a friend": "Desafia um amigo",
   "Can you beat my score?": "Consegues bater a minha pontuação?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "A minha pontuação no Sweet Arrows: %lld. Consegues bater?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "A minha pontuação no Sweet Arrows: %lld. Consegues bater?\n%@",
+  "Language": "Idioma",
+  "System language": "Idioma do sistema"
  },
  "tracking": "O Sweet Arrows usa isto para te mostrar anúncios mais relevantes. O jogo continua totalmente jogável, aceites ou não.",
  "headlines": [

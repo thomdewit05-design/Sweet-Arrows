@@ -97,7 +97,9 @@
   "Wooden counter": "Ξύλινος πάγκος",
   "Challenge a friend": "Προκάλεσε έναν φίλο",
   "Can you beat my score?": "Μπορείς να νικήσεις το σκορ μου;",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Το σκορ μου στο Sweet Arrows: %lld. Μπορείς να το νικήσεις;\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Το σκορ μου στο Sweet Arrows: %lld. Μπορείς να το νικήσεις;\n%@",
+  "Language": "Γλώσσα",
+  "System language": "Γλώσσα συστήματος"
  },
  "tracking": "Το Sweet Arrows το χρησιμοποιεί για να σου δείχνει πιο σχετικές διαφημίσεις. Το παιχνίδι παίζεται πλήρως σε κάθε περίπτωση.",
  "headlines": [

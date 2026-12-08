@@ -97,7 +97,9 @@
   "Wooden counter": "Fapult",
   "Challenge a friend": "Hívd ki egy barátod",
   "Can you beat my score?": "Megvered a pontszámomat?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Ennyi pontom van a Sweet Arrows játékban: %lld. Megvered?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Ennyi pontom van a Sweet Arrows játékban: %lld. Megvered?\n%@",
+  "Language": "Nyelv",
+  "System language": "Rendszer nyelve"
  },
  "tracking": "A Sweet Arrows ezt arra használja, hogy relevánsabb reklámokat mutasson. A játék így is, úgy is teljesen játszható.",
  "headlines": [

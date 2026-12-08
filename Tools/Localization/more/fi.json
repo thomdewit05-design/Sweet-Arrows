@@ -97,7 +97,9 @@
   "Wooden counter": "Puupöytä",
   "Challenge a friend": "Haasta kaveri",
   "Can you beat my score?": "Voitatko pisteeni?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Pisteeni pelissä Sweet Arrows: %lld. Voitatko ne?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Pisteeni pelissä Sweet Arrows: %lld. Voitatko ne?\n%@",
+  "Language": "Kieli",
+  "System language": "Järjestelmän kieli"
  },
  "tracking": "Sweet Arrows käyttää tätä näyttääkseen sinulle osuvampia mainoksia. Peli on joka tapauksessa täysin pelattava.",
  "headlines": [

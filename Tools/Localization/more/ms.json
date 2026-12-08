@@ -97,7 +97,9 @@
   "Wooden counter": "Kaunter kayu",
   "Challenge a friend": "Cabar rakan",
   "Can you beat my score?": "Boleh kalahkan skor saya?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Skor saya dalam Sweet Arrows: %lld. Boleh kalahkan?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Skor saya dalam Sweet Arrows: %lld. Boleh kalahkan?\n%@",
+  "Language": "Bahasa",
+  "System language": "Bahasa sistem"
  },
  "tracking": "Sweet Arrows menggunakan ini untuk menunjukkan iklan yang lebih relevan kepada anda. Permainan tetap boleh dimainkan sepenuhnya walau apa pun pilihan anda.",
  "headlines": [

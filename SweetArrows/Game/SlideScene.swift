@@ -330,7 +330,8 @@ final class SlideScene: SKScene {
         effects.shake(boardRoot, strength: shakes[min(level, 5)] * blast)
         if let word = Self.praiseWord(for: level) {
             let combo = report.combo > 1
-                ? String(localized: "Combo ×\(min(report.combo, SlideGame.maxComboMultiplier))") : nil
+                ? String(format: AppLanguage.shared.string("Combo ×%lld"), locale: AppLanguage.shared.locale,
+                         min(report.combo, SlideGame.maxComboMultiplier)) : nil
             let center = CGPoint(x: boardFrame.midX, y: boardFrame.midY + cell * 0.5)
             if level >= 3 { effects.sunburst(at: center, level: level, cell: cell) }
             effects.praise(word, subtitle: combo, level: level, at: center, cell: cell,
@@ -356,10 +357,10 @@ final class SlideScene: SKScene {
     /// Words that grow with the move (level 1, a plain line of three, gets none).
     static func praiseWord(for level: Int) -> String? {
         switch level {
-        case 2: String(localized: "Sweet!")
-        case 3: String(localized: "Tasty!")
-        case 4: String(localized: "Sugar rush!")
-        case 5: String(localized: "Board clear!")
+        case 2: AppLanguage.shared.string("Sweet!")
+        case 3: AppLanguage.shared.string("Tasty!")
+        case 4: AppLanguage.shared.string("Sugar rush!")
+        case 5: AppLanguage.shared.string("Board clear!")
         default: nil
         }
     }

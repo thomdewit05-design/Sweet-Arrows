@@ -97,7 +97,9 @@
   "Wooden counter": "Tejghea de lemn",
   "Challenge a friend": "Provoacă un prieten",
   "Can you beat my score?": "Îmi poți bate scorul?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Scorul meu în Sweet Arrows: %lld. Îl poți bate?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Scorul meu în Sweet Arrows: %lld. Îl poți bate?\n%@",
+  "Language": "Limbă",
+  "System language": "Limba sistemului"
  },
  "tracking": "Sweet Arrows folosește asta ca să-ți arate reclame mai relevante. Jocul rămâne complet jucabil oricum.",
  "headlines": [

@@ -97,7 +97,9 @@
   "Wooden counter": "Drveni pult",
   "Challenge a friend": "Izazovi prijatelja",
   "Can you beat my score?": "Možeš li nadmašiti moj rezultat?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Moj rezultat u Sweet Arrows: %lld. Možeš li ga nadmašiti?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Moj rezultat u Sweet Arrows: %lld. Možeš li ga nadmašiti?\n%@",
+  "Language": "Jezik",
+  "System language": "Jezik sustava"
  },
  "tracking": "Sweet Arrows to koristi kako bi ti prikazivao relevantnije oglase. Igra ostaje potpuno igriva u svakom slučaju.",
  "headlines": [

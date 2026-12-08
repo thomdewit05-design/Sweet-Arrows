@@ -114,6 +114,32 @@ struct AppTests {
         #expect(defaults.adLimits.adsFromLevel == 2)
         #expect(defaults.adLimits.bannerFromLevel == 0)
     }
+
+    @Test func pickedLanguageAppliesAtOnce() {
+        let language = AppLanguage(persists: false)
+        language.select("nl")
+        #expect(language.choice == "nl")
+        #expect(language.string("Sweet!") == "Lekker!")
+        #expect(language.locale.language.languageCode?.identifier == "nl")
+        #expect(language.layoutDirection == .leftToRight)
+        language.select("he")
+        #expect(language.layoutDirection == .rightToLeft)
+        language.select("ja")
+        #expect(language.string("Sugar rush!") == "シュガーラッシュ！")
+        language.select(nil)
+        #expect(language.choice == nil)
+        #expect(AppLanguage.supported.contains(language.code))
+    }
+
+    @Test func everyLanguageHasItsOwnNameAndTexts() {
+        let language = AppLanguage(persists: false)
+        #expect(AppLanguage.supported.count == 34)
+        #expect(AppLanguage.nativeName("de") == "Deutsch")
+        for code in AppLanguage.supported where code != "en" {
+            language.select(code)
+            #expect(language.string("Settings") != "Settings", "no texts for \(code)")
+        }
+    }
 }
 
 @MainActor

@@ -8,6 +8,22 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section {
+                NavigationLink {
+                    LanguageView()
+                } label: {
+                    LabeledContent {
+                        if let choice = model.language.choice {
+                            Text(verbatim: AppLanguage.nativeName(choice))
+                        } else {
+                            Text("System language")
+                        }
+                    } label: {
+                        Text("Language")
+                    }
+                }
+                .accessibilityIdentifier("languageRow")
+            }
+            Section {
                 toggle("Sound", isOn: \.sound)
                 toggle("Music", isOn: \.music)
                 toggle("Vibration", isOn: \.haptics)
@@ -74,7 +90,7 @@ enum Links {
     /// GitHub Pages address of docs/site (no own domain yet).
     static let website = URL(string: "https://thomdewit05-design.github.io/Sweet-Arrows/")!
     /// Dutch players get the Dutch pages, everyone else the English ones.
-    private static var dutch: Bool { Locale.current.language.languageCode?.identifier == "nl" }
+    private static var dutch: Bool { AppLanguage.shared.code == "nl" }
     static var privacy: URL { website.appendingPathComponent(dutch ? "privacy-nl.html" : "privacy.html") }
     static var terms: URL { website.appendingPathComponent(dutch ? "terms-nl.html" : "terms.html") }
     static let supportAddress = "thomdewit05@gmail.com"

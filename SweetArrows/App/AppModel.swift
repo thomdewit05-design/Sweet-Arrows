@@ -15,6 +15,8 @@ enum Route: Hashable {
 @Observable
 final class AppModel {
     var path: [Route] = []
+    /// System language or the player's choice (Settings > Language).
+    let language = AppLanguage.shared
 
     let save: SaveService
     let config: ConfigService

@@ -97,7 +97,9 @@
   "Wooden counter": "Дерев’яний прилавок",
   "Challenge a friend": "Виклик другові",
   "Can you beat my score?": "Поб’єш мій рекорд?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Мій рахунок у Sweet Arrows: %lld. Зможеш побити?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Мій рахунок у Sweet Arrows: %lld. Зможеш побити?\n%@",
+  "Language": "Мова",
+  "System language": "Мова системи"
  },
  "tracking": "Sweet Arrows використовує це, щоб показувати тобі цікавішу рекламу. Грати можна повністю в будь-якому разі.",
  "headlines": [

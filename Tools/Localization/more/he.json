@@ -97,7 +97,9 @@
   "Wooden counter": "דלפק עץ",
   "Challenge a friend": "אתגרו חבר",
   "Can you beat my score?": "תצליחו לעקוף את הניקוד שלי?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "הניקוד שלי ב-Sweet Arrows: %lld. תצליחו לעקוף אותו?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "הניקוד שלי ב-Sweet Arrows: %lld. תצליחו לעקוף אותו?\n%@",
+  "Language": "שפה",
+  "System language": "שפת המערכת"
  },
  "tracking": "Sweet Arrows משתמש בזה כדי להציג לכם פרסומות רלוונטיות יותר. המשחק נשאר זמין במלואו בכל מקרה.",
  "headlines": [

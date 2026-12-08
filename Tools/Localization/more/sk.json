@@ -97,7 +97,9 @@
   "Wooden counter": "Drevený pult",
   "Challenge a friend": "Vyzvi kamaráta",
   "Can you beat my score?": "Prekonáš moje skóre?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Moje skóre v Sweet Arrows: %lld. Prekonáš ho?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Moje skóre v Sweet Arrows: %lld. Prekonáš ho?\n%@",
+  "Language": "Jazyk",
+  "System language": "Jazyk systému"
  },
  "tracking": "Sweet Arrows to používa, aby ti ukazoval relevantnejšie reklamy. Hra zostane plne hrateľná tak či tak.",
  "headlines": [

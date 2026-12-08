@@ -50,5 +50,8 @@ struct RootView: View {
                 }
         }
         .tint(Theme.heart)
+        // The language picked in Settings applies at once: texts, numbers and reading direction.
+        .environment(\.locale, model.language.locale)
+        .environment(\.layoutDirection, model.language.layoutDirection)
     }
 }

@@ -97,7 +97,9 @@
   "Wooden counter": "Trædisk",
   "Challenge a friend": "Udfordr en ven",
   "Can you beat my score?": "Kan du slå min score?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Min score i Sweet Arrows: %lld. Kan du slå den?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "Min score i Sweet Arrows: %lld. Kan du slå den?\n%@",
+  "Language": "Sprog",
+  "System language": "Systemsprog"
  },
  "tracking": "Sweet Arrows bruger dette til at vise dig mere relevante reklamer. Spillet kan spilles fuldt ud uanset hvad.",
  "headlines": [

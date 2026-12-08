@@ -97,7 +97,9 @@
   "Wooden counter": "Taulell de fusta",
   "Challenge a friend": "Repta un amic",
   "Can you beat my score?": "Pots superar la meva puntuació?",
-  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "La meva puntuació a Sweet Arrows: %lld. La pots superar?\n%@"
+  "My score in Sweet Arrows: %lld. Can you beat it?\n%@": "La meva puntuació a Sweet Arrows: %lld. La pots superar?\n%@",
+  "Language": "Idioma",
+  "System language": "Idioma del sistema"
  },
  "tracking": "Sweet Arrows ho fa servir per mostrar-te anuncis més rellevants. El joc es pot jugar sencer igualment.",
  "headlines": [
