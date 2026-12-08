@@ -13,7 +13,7 @@ URL = "https://thomdewit05-design.github.io/Sweet-Arrows/"
 VERSION = "1.0.1"
 # Order of the file and the Dutch name of each language.
 LANGUAGES = [
-    ("nl", "Nederlands"), ("en", "English (U.S.)"), ("de", "Duits"), ("fr", "Frans"), ("es", "Spaans (Spanje)"),
+    ("nl", "Nederlands"), ("en", "English (U.S.)"), ("en-GB", "English (U.K.)"), ("de", "Duits"), ("fr", "Frans"), ("es", "Spaans (Spanje)"), ("es-MX", "Spaans (Mexico)"),
     ("it", "Italiaans"), ("pt-BR", "Portugees (Brazilië)"), ("pl", "Pools"), ("tr", "Turks"), ("ru", "Russisch"),
     ("ja", "Japans"), ("ko", "Koreaans"), ("zh-Hans", "Chinees (vereenvoudigd)"),
     ("zh-Hant", "Chinees (traditioneel)"), ("ar", "Arabisch"), ("hi", "Hindi"), ("id", "Indonesisch"),

@@ -4,53 +4,45 @@ In App Store Connect: taal **English (U.S.)**. Kopieer elk blok naar het veld me
 
 **Naam** (max. 30)
 ```
-Sweet Arrows
+Sweet Arrows: Candy Puzzle
 ```
 
 **Subtitel** (max. 30)
 ```
-Tap, slide & pop the sweets
+Tap, slide & match 3 in a row
 ```
 
 **Promotietekst** (max. 170)
 ```
-One tap, one slide, one sweet POP! Line up 3 candies before the board fills up. Free, playable offline and seriously hard to put down. Can you beat your record?
+One tap, one slide, one sweet POP! Line up 3 candies before the board fills up and chase a new high score, even offline.
 ```
 
 **Beschrijving** (max. 4000)
 ```
-Got a minute? Then you've got time for one more run!
+Tap a candy and it slides along its arrow until it bumps into something. Line up 3 of the same color and POP!
 
-Tap a candy and it slides the way its arrow points until it bumps into something. Line up 3 or more of the same color and they pop with a sweet crunch. Sounds easy? New candies keep arriving, faster and faster. When the board is full, the run is over.
+Sweet Arrows is a cheerful candy puzzle for anyone who loves a quick brain break: on the bus, on the couch or before bed. One finger, short runs and always one more record to beat.
 
-Sweet Arrows is a cheerful puzzle game for a quick break or a whole evening. One finger, short runs, and always that one record you still want to beat.
+HOW IT WORKS
+• Tap a candy: it slides as far as its arrow lets it, and tapping again turns the arrow
+• Line up 3 or more of the same color to pop them; longer lines score more
+• New candies keep coming, faster and faster. When the board is full, the run is over
 
-HOW TO PLAY
-• Tap to slide a candy: it goes as far as it can
-• Stuck? Tap again and its arrow turns
-• 3, 4 or 5 in a row: the longer the line, the more points
-• Pop quickly in a row for combos and a sugar rush of effects
-• Bombs, rainbow candies and stones make every run different
+WHY YOU'LL LOVE IT
+• Combos and a sugar rush of effects, with bombs, rainbow candies and stones
+• Three daily missions, a daily gift and a streak that grows every day you play
+• Boosters (hint, hammer, slow motion) and coins for new candy styles, boards and backdrops
+• Game Center leaderboard and achievements, and music that speeds up with the game
+• Color-blind mode, works offline, on iPhone and iPad in 34 languages
 
-SOMETHING NEW EVERY DAY
-• Three daily missions with a bonus gift
-• A daily gift that grows the more days in a row you play
-• Keep your streak going and level up for coins and new backdrops
+Sweet Arrows is free with ads and has no in-app purchases: you earn everything by playing.
 
-AND MORE
-• Boosters: hint, hammer and slow motion
-• Earn coins by playing and spend them on new candy styles, boards and backdrops
-• Leaderboard and achievements with Game Center
-• Music that gets livelier as the game speeds up
-• Color-blind mode, and sound, music and vibration each on or off
-• Play on iPhone and iPad, in 34 languages
-
-Sweet Arrows is free and contains ads. There are no in-app purchases: you earn everything by playing.
+Download Sweet Arrows and see how long you can keep the board clear!
 ```
 
 **Trefwoorden** (max. 100)
 ```
-puzzle,candy,match 3,three in a row,slide,casual,brain,combo,logic,offline,relaxing,tap,board
+brain,teaser,logic,combo,pop,sugar,offline,relaxing,colors,board,gummy,jelly,bomb,rainbow,mind,chill
 ```
 
 **Nieuw in versie 1.0.1** (max. 4000)
