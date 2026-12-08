@@ -33,9 +33,14 @@ final class SweetArrowsUITests: XCTestCase {
         settings.tap()
         app.buttons["languageRow"].tap()
         XCTAssertTrue(app.navigationBars["Language"].waitForExistence(timeout: 5))
-        app.buttons["language-nl"].tap()
+        // The list is lazy: rows further down only exist once scrolled into view.
+        let dutch = app.buttons["language-nl"]
+        for _ in 0..<8 where !dutch.isHittable { app.swipeUp() }
+        dutch.tap()
         XCTAssertTrue(app.navigationBars["Taal"].waitForExistence(timeout: 5))
-        app.buttons["language-system"].tap()
+        let system = app.buttons["language-system"]
+        for _ in 0..<8 where !system.isHittable { app.swipeDown() }
+        system.tap()
         XCTAssertTrue(app.navigationBars["Language"].waitForExistence(timeout: 5))
     }
 
