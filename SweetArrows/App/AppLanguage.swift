@@ -32,8 +32,9 @@ final class AppLanguage {
     init(persists: Bool = !ProcessInfo.processInfo.arguments.contains("-uiTesting")) {
         self.persists = persists
         choice = persists ? Self.storedChoice() : nil
-        code = Bundle.main.preferredLocalizations.first ?? "en"
-        bundle = Self.bundle(for: code)
+        let current = Bundle.main.preferredLocalizations.first ?? "en"
+        code = current
+        bundle = Self.bundle(for: current)
     }
 
     /// The chosen language with the player's own region, so numbers keep their usual format.
